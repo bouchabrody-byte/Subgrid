@@ -1,0 +1,47 @@
+import { affiliateById } from "@/data/affiliates";
+import { sql } from "@/lib/db";
+import { allow, clientKey, tooLarge } from "@/lib/rateLimit";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+function safeHttpsUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+export async function POST(request: Request) {
+  if (tooLarge(request)) {
+    return Response.json({ ok: false, error: "Request is too large." }, { status: 413 });
+  }
+  if (!allow(`click:${clientKey(request)}`, 40, 60 * 1000)) {
+    return Response.json({ ok: false, error: "Too many clicks. Try again later." }, { status: 429 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ ok: false, error: "Send a JSON body with an item id." }, { status: 400 });
+  }
+
+  const record = body && typeof body === "object" ? (body as Record<string, unknown>) : {};
+  const itemId = typeof record.itemId === "string" ? record.itemId.trim() : "";
+  const item = affiliateById(itemId);
+  const url = item ? safeHttpsUrl(item.url) : null;
+  if (!item || !url) {
+    return Response.json({ ok: false, error: "Unknown gear item." }, { status: 400 });
+  }
+
+  try {
+    await sql("insert into affiliate_clicks (item_id) values ($1)", [item.id]);
+    return Response.json({ ok: true, url });
+  } catch {
+    return Response.json({ ok: false, error: "Could not record that click.", url }, { status: 500 });
+  }
+}

@@ -1,0 +1,35 @@
+# SUBGRID
+
+Free Tech House & Ableton Live 12 producer toolkit for dark, hypnotic club records.
+
+## What it does
+
+- BPM, delay, reverb, and sidechain calculator with Ableton Live 12 copy values
+- Kick and sub-bass key / frequency map
+- Arrangement blueprints with Ableton locator export
+- Club-readiness mixdown checklist
+- Gear wall with click tracking
+- Email waitlist for the rack pack and Pro tier
+
+## Swap affiliate links
+
+Edit `data/affiliates.ts`. Keep each `id` stable. Replace `url` with your affiliate URL. Only `https` links are opened.
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+Local signups and clicks persist in `.pglite/`. Published hosting uses Postgres via `DATABASE_URL`.
+
+## Owner stats
+
+`GET /api/stats` returns aggregate signup and click counts only. It never returns email addresses.
+
+## Scripts
+
+- `npm run check:math` — timing, key, and arrangement math
+- `npm run build` — production build and database migrations
+- `npm run lint`
