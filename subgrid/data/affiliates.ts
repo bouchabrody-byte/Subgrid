@@ -20,19 +20,19 @@ export type AffiliateItem = {
 export const affiliates: AffiliateItem[] = [
   {
     id: "serum",
-    name: "Serum",
+    name: "Serum 2",
     maker: "Xfer Records",
     category: "synth",
     blurb: "Wavetable workhorse for rolling basses, metallic stabs, and dark club leads.",
-    url: "https://xferrecords.com/products/serum",
+    url: "https://xferrecords.com/products/serum-2",
   },
   {
     id: "kick-2",
-    name: "Kick 2",
+    name: "Kick 3",
     maker: "Sonic Academy",
     category: "drums",
     blurb: "Design a kick with a locked fundamental so the sub and the drum share one key.",
-    url: "https://www.sonicacademy.com/products/kick-2",
+    url: "https://www.sonicacademy.com/products/kick-3",
   },
   {
     id: "splice",
@@ -52,10 +52,11 @@ export const affiliates: AffiliateItem[] = [
   },
   {
     id: "ableton-live",
-    name: "Ableton Live 12",
+    name: "Ableton Live",
     maker: "Ableton",
     category: "daw",
-    blurb: "The session view, locators, and devices this toolkit is written against.",
+    blurb:
+      "The session view, locators, and devices this toolkit is written against. Save 20% on Live 12 now and get a free upgrade to Live 13.",
     url: "https://www.ableton.com/live/",
   },
   {

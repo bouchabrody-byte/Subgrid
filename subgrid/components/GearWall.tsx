@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { affiliates, type AffiliateItem } from "@/data/affiliates";
+import { affiliates } from "@/data/affiliates";
+import { sendTracking } from "@/lib/beacon";
 
 const CATEGORIES = ["all", "synth", "drums", "samples", "mix", "daw", "monitors"] as const;
 
 export function GearWall() {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("all");
   const [clicksTotal, setClicksTotal] = useState<number | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/stats")
@@ -21,26 +21,9 @@ export function GearWall() {
 
   const items = affiliates.filter((item) => category === "all" || item.category === category);
 
-  async function openItem(item: AffiliateItem) {
-    setBusyId(item.id);
-    let url = item.url;
-    try {
-      const response = await fetch("/api/track-click", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ itemId: item.id }),
-      });
-      const data = (await response.json()) as { ok?: boolean; url?: string };
-      if (data.url) url = data.url;
-      if (response.ok && data.ok) {
-        setClicksTotal((current) => (current == null ? current : current + 1));
-      }
-    } catch {
-      // Still open the official page if tracking is unavailable.
-    } finally {
-      setBusyId(null);
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+  function trackOpen(id: string) {
+    sendTracking("/api/track-click", { itemId: id });
+    setClicksTotal((current) => (current == null ? current : current + 1));
   }
 
   return (
@@ -82,14 +65,18 @@ export function GearWall() {
             </small>
             <h3>{item.name}</h3>
             <p>{item.blurb}</p>
-            <button
-              type="button"
-              className="ghost"
-              onClick={() => openItem(item)}
-              disabled={busyId === item.id}
+            <a
+              className="ghost gear-open"
+              href={item.url}
+              target="_blank"
+              rel="noopener sponsored"
+              onClick={() => trackOpen(item.id)}
+              onAuxClick={(event) => {
+                if (event.button === 1) trackOpen(item.id);
+              }}
             >
-              {busyId === item.id ? "Opening…" : "Open"}
-            </button>
+              Open <span className="sr-only">{item.name} (opens in a new tab)</span>
+            </a>
           </article>
         ))}
       </div>
