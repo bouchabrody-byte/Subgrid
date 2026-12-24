@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="wrap site-footer__grid">
         <div>
           <strong>SUBGRID</strong>
-          <p>Free producer workspace for dark, rolling tech house.</p>
+          <p>Free producer workspace for rolling Tech House.</p>
         </div>
         <nav aria-label="Footer">
           <Link href="/">Home</Link>

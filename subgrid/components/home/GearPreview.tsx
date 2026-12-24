@@ -14,7 +14,7 @@ export function GearPreview() {
       <div className="home-section__head">
         <div>
           <p className="kicker">02 / PLUGINS & GEAR</p>
-          <h2>The dark-tech rack</h2>
+          <h2>The Tech House rack</h2>
         </div>
         <Link href="/gear">See all 9 picks →</Link>
       </div>
@@ -30,7 +30,7 @@ export function GearPreview() {
         ))}
       </div>
       <div className="home-strip">
-        <p>Building a darker session?</p>
+        <p>Building a Tech House session?</p>
         <Link className="btn-secondary" href="/gear">
           Browse all Plugins & Gear →
         </Link>

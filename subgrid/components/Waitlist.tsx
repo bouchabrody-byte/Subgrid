@@ -23,7 +23,7 @@ export function Waitlist() {
         <div>
           <p className="kicker">Free pack + Pro waitlist</p>
           <h2 style={{ margin: "0 0 10px", fontSize: 32, letterSpacing: "-0.03em" }}>
-            Dark Tech House Ableton 12 Rack & Template Pack
+            Free Tech House Ableton 12 Rack & Template Pack
           </h2>
           <p className="note">
             Join for the free rack and template pack, plus early access to the $7/mo Pro Toolkit:

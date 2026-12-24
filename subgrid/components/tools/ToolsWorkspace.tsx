@@ -43,7 +43,7 @@ export function ToolsWorkspace() {
       <header className="page-hero">
         <p className="kicker">TOOLS · ABLETON LIVE 12</p>
         <h1>Producer toolkit</h1>
-        <p>Timing, kick/sub tuning, arrangement locators and mixdown checks for dark tech house.</p>
+        <p>Timing, kick/sub tuning, arrangement locators and mixdown checks for Tech House.</p>
       </header>
 
       <div className="tools-bar">
@@ -109,7 +109,7 @@ export function ToolsWorkspace() {
           <strong>Browse Plugins & Gear →</strong>
         </Link>
         <Link className="panel" href="/#waitlist">
-          <span>Get the free Dark Tech House Ableton 12 rack & template pack</span>
+          <span>Get the free Tech House Ableton 12 rack & template pack</span>
           <strong>Join the waitlist →</strong>
         </Link>
       </div>

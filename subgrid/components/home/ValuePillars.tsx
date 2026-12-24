@@ -11,8 +11,8 @@ const PILLARS = [
   },
   {
     index: "03",
-    title: "Curated Dark-Tech Rack",
-    copy: "A short list of plugins, packs and monitors that earn their place in a dark tech house session.",
+    title: "Curated Tech House Rack",
+    copy: "A short list of plugins, packs and monitors that earn their place in a Tech House session.",
   },
 ];
 

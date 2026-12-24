@@ -5,6 +5,7 @@ export const CLUB_BPM_MIN = 120;
 export const CLUB_BPM_MAX = 136;
 export const CLUB_MASTER_LEVEL = 0.9;
 export const CLUB_VOLUME_DEFAULT = 0.88;
+export const CLUB_SWING = 0.57;
 
 export type Vowel = "uh" | "ah" | "eh" | "oh";
 export type VocalChop = {
@@ -17,39 +18,34 @@ export type VocalChop = {
 };
 
 export const FORMANTS: Record<Vowel, { f: [number, number, number]; q: [number, number, number]; g: [number, number, number] }> = {
-  uh: { f: [600, 1170, 2400], q: [9, 11, 13], g: [1.0, 0.55, 0.22] },
-  ah: { f: [730, 1090, 2440], q: [8, 10, 13], g: [1.0, 0.60, 0.25] },
-  eh: { f: [530, 1840, 2480], q: [9, 12, 13], g: [1.0, 0.50, 0.22] },
-  oh: { f: [570, 840, 2410], q: [9, 10, 13], g: [1.0, 0.65, 0.20] },
+  uh: { f: [640, 1220, 2550], q: [9, 11, 13], g: [1.0, 0.58, 0.28] },
+  ah: { f: [760, 1140, 2580], q: [8, 10, 13], g: [1.0, 0.64, 0.3] },
+  eh: { f: [560, 1920, 2620], q: [9, 12, 13], g: [1.0, 0.55, 0.28] },
+  oh: { f: [600, 880, 2520], q: [9, 10, 13], g: [1.0, 0.68, 0.24] },
 };
 
-const FS3 = 184.997;
-const A3 = 220.0;
-const CS4 = 277.183;
-const E4 = 329.628;
+const G3 = 195.998;
+const BB3 = 233.082;
+const D4 = 293.665;
+const G4 = 391.995;
 
 export const VOCAL_PATTERN: VocalChop[] = [
-  { step: 2, len: 1, vowel: "uh", note: FS3, vel: 0.9 },
-  { step: 4, len: 2, vowel: "ah", note: FS3, vel: 1.0 },
-  { step: 7, len: 1, vowel: "uh", note: A3, vel: 0.7 },
-  { step: 10, len: 1, vowel: "ah", note: A3, vel: 0.85 },
-  { step: 12, len: 2, vowel: "uh", note: FS3, vel: 0.8, glideFrom: A3 },
-  { step: 18, len: 1, vowel: "eh", note: A3, vel: 0.9 },
-  { step: 20, len: 2, vowel: "oh", note: CS4, vel: 1.0 },
-  { step: 23, len: 1, vowel: "eh", note: A3, vel: 0.7 },
-  { step: 26, len: 1, vowel: "oh", note: FS3, vel: 0.85 },
-  { step: 28, len: 2, vowel: "eh", note: FS3, vel: 0.8 },
-  { step: 34, len: 1, vowel: "uh", note: FS3, vel: 0.9 },
-  { step: 36, len: 2, vowel: "ah", note: A3, vel: 1.0 },
-  { step: 39, len: 1, vowel: "uh", note: CS4, vel: 0.75 },
-  { step: 42, len: 1, vowel: "ah", note: CS4, vel: 0.9 },
-  { step: 44, len: 2, vowel: "uh", note: A3, vel: 0.8, glideFrom: CS4 },
-  { step: 50, len: 1, vowel: "eh", note: CS4, vel: 0.9 },
-  { step: 52, len: 2, vowel: "oh", note: E4, vel: 1.0 },
-  { step: 55, len: 1, vowel: "eh", note: CS4, vel: 0.7 },
-  { step: 58, len: 1, vowel: "oh", note: A3, vel: 0.85 },
-  { step: 60, len: 1, vowel: "ah", note: FS3, vel: 0.9 },
-  { step: 62, len: 1, vowel: "uh", note: FS3, vel: 0.7, glideFrom: A3 },
+  { step: 2, len: 1, vowel: "eh", note: G3, vel: 0.92 },
+  { step: 6, len: 1, vowel: "ah", note: BB3, vel: 0.86 },
+  { step: 10, len: 1, vowel: "eh", note: D4, vel: 0.94, glideFrom: BB3 },
+  { step: 14, len: 1, vowel: "oh", note: G3, vel: 0.8 },
+  { step: 18, len: 1, vowel: "ah", note: BB3, vel: 0.9 },
+  { step: 22, len: 1, vowel: "eh", note: D4, vel: 0.84 },
+  { step: 26, len: 1, vowel: "oh", note: G4, vel: 0.98, glideFrom: D4 },
+  { step: 30, len: 1, vowel: "uh", note: D4, vel: 0.76 },
+  { step: 34, len: 1, vowel: "eh", note: G3, vel: 0.9 },
+  { step: 38, len: 1, vowel: "ah", note: BB3, vel: 0.88 },
+  { step: 42, len: 1, vowel: "eh", note: G4, vel: 0.96, glideFrom: BB3 },
+  { step: 46, len: 1, vowel: "oh", note: D4, vel: 0.82 },
+  { step: 50, len: 1, vowel: "ah", note: BB3, vel: 0.9 },
+  { step: 54, len: 1, vowel: "eh", note: D4, vel: 0.86 },
+  { step: 58, len: 1, vowel: "oh", note: G4, vel: 1.0, glideFrom: D4 },
+  { step: 62, len: 1, vowel: "uh", note: G3, vel: 0.78, glideFrom: BB3 },
 ];
 
 export type ClubLevels = {
@@ -74,17 +70,23 @@ export type ClubEngineOptions = {
   onStateChange?: (s: "playing" | "stopped") => void;
 };
 
-const F1 = 46.249;
-const A1 = 55.0;
-const CS2 = 69.296;
-const STAB = [184.997, 220.0, 277.183, 329.628];
+const G1 = 49.0;
+const BB1 = 58.27;
+const D2 = 73.416;
+const G2 = 98.0;
+const STAB = [G3, BB3, D4];
 
 const KICK = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
-const SUB = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0];
-const SUB_NOTE = [0, F1, F1, 0, 0, F1, A1, 0, 0, F1, F1, 0, 0, CS2, CS2, 0];
-const HAT = [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0];
-const GHOST = [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1];
+const OPEN_HAT = [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0];
 const CLAP = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
+const SHAKER_VEL = [0.14, 0.07, 0.2, 0.08, 0.12, 0.07, 0.22, 0.09, 0.14, 0.07, 0.2, 0.08, 0.12, 0.07, 0.24, 0.1];
+
+const BASS_BARS: Array<Array<number | 0>> = [
+  [0, 0, G1, G2, 0, 0, BB1, G1, 0, 0, D2, G2, 0, 0, G1, BB1],
+  [0, 0, G2, G1, 0, 0, D2, BB1, 0, 0, G1, D2, 0, 0, G2, G1],
+  [0, G1, G2, 0, 0, 0, BB1, D2, 0, G1, G2, 0, 0, 0, BB1, D2],
+  [0, 0, G1, BB1, 0, 0, D2, G2, 0, 0, G1, G2, 0, BB1, D2, G2],
+];
 
 function clampBpm(value: number): number {
   if (!Number.isFinite(value)) return CLUB_BPM_DEFAULT;
@@ -101,17 +103,17 @@ function makeTanhCurve(k: number, n = 2048): Float32Array<ArrayBuffer> {
   return curve;
 }
 
-function makeRoomIR(ctx: AudioContext, seconds = 1.3, decay = 3.2): AudioBuffer {
+function makeRoomIR(ctx: AudioContext, seconds = 0.55, decay = 4.4): AudioBuffer {
   const len = Math.floor(ctx.sampleRate * seconds);
   const ir = ctx.createBuffer(2, len, ctx.sampleRate);
-  const pre = Math.floor(ctx.sampleRate * 0.012);
+  const pre = Math.floor(ctx.sampleRate * 0.008);
   for (let ch = 0; ch < 2; ch += 1) {
     const d = ir.getChannelData(ch);
     let lp = 0;
     for (let i = 0; i < len; i += 1) {
       const t = i / len;
       const n = Math.random() * 2 - 1;
-      lp += 0.22 * (n - lp);
+      lp += 0.28 * (n - lp);
       d[i] = i < pre ? 0 : lp * Math.pow(1 - t, decay);
     }
   }
@@ -249,6 +251,11 @@ export class ClubAudioEngine {
     return 15 / this.bpm;
   }
 
+  getSwungStepDuration(step: number): number {
+    const pair = this.getStepDuration() * 2;
+    return step % 2 === 0 ? pair * CLUB_SWING : pair * (1 - CLUB_SWING);
+  }
+
   getFrequencyData(target: Uint8Array): void {
     if (!this.analyser) {
       target.fill(0);
@@ -361,12 +368,12 @@ export class ClubAudioEngine {
 
     const subLP = ctx.createBiquadFilter();
     subLP.type = "lowpass";
-    subLP.frequency.value = 140;
+    subLP.frequency.value = 120;
     subLP.Q.value = 0.7;
     subLP.connect(duck);
 
     const midDrive = ctx.createWaveShaper();
-    midDrive.curve = makeTanhCurve(2.4);
+    midDrive.curve = makeTanhCurve(2.6);
     midDrive.oversample = "4x";
     midDrive.connect(duck);
 
@@ -375,12 +382,12 @@ export class ClubAudioEngine {
     const delay = ctx.createDelay(1.5);
     delay.delayTime.value = noteMs(this.bpm, 8, "dotted") / 1000;
     const feedback = ctx.createGain();
-    feedback.gain.value = 0.32;
+    feedback.gain.value = 0.3;
     const delayFilter = ctx.createBiquadFilter();
     delayFilter.type = "lowpass";
-    delayFilter.frequency.value = 3200;
+    delayFilter.frequency.value = 4200;
     const wet = ctx.createGain();
-    wet.gain.value = 0.28;
+    wet.gain.value = 0.24;
     delay.connect(delayFilter);
     delayFilter.connect(feedback);
     feedback.connect(delay);
@@ -413,7 +420,7 @@ export class ClubAudioEngine {
     const harmonics = 24;
     const real = new Float32Array(harmonics);
     const imag = new Float32Array(harmonics);
-    for (let k = 1; k < harmonics; k += 1) imag[k] = 1 / k ** 1.6;
+    for (let k = 1; k < harmonics; k += 1) imag[k] = 1 / k ** 1.45;
     this.voiceWave = ctx.createPeriodicWave(real, imag);
 
     const vowelSum = ctx.createGain();
@@ -430,14 +437,14 @@ export class ClubAudioEngine {
     }
     const hp = ctx.createBiquadFilter();
     hp.type = "highpass";
-    hp.frequency.value = 180;
+    hp.frequency.value = 220;
     const lp = ctx.createBiquadFilter();
     lp.type = "lowpass";
-    lp.frequency.value = 5200;
+    lp.frequency.value = 6200;
     const gate = ctx.createGain();
     gate.gain.value = 0.0001;
     const duck = ctx.createGain();
-    duck.gain.value = 0.9;
+    duck.gain.value = 0.92;
     vowelSum.connect(hp);
     hp.connect(lp);
     lp.connect(gate);
@@ -445,12 +452,12 @@ export class ClubAudioEngine {
     duck.connect(voiceBus);
 
     const chorusWet = ctx.createGain();
-    chorusWet.gain.value = 0.35;
+    chorusWet.gain.value = 0.32;
     const makeChorus = (base: number, pan: number, sign: number) => {
       const delay = ctx.createDelay(0.05);
       delay.delayTime.value = base;
       const lfo = ctx.createOscillator();
-      lfo.frequency.value = 0.28;
+      lfo.frequency.value = 0.32;
       const depth = ctx.createGain();
       depth.gain.value = sign * 0.003;
       lfo.connect(depth);
@@ -463,17 +470,17 @@ export class ClubAudioEngine {
       lfo.start();
       this.lfos.push(lfo);
     };
-    makeChorus(0.012, -0.6, 1);
-    makeChorus(0.017, 0.6, -1);
+    makeChorus(0.011, -0.55, 1);
+    makeChorus(0.016, 0.55, -1);
     chorusWet.connect(voiceBus);
 
     const convolver = ctx.createConvolver();
     convolver.buffer = makeRoomIR(ctx);
     const verbLP = ctx.createBiquadFilter();
     verbLP.type = "lowpass";
-    verbLP.frequency.value = 3800;
+    verbLP.frequency.value = 4600;
     const verbWet = ctx.createGain();
-    verbWet.gain.value = 0.28;
+    verbWet.gain.value = 0.22;
     gate.connect(convolver);
     convolver.connect(verbLP);
     verbLP.connect(verbWet);
@@ -483,14 +490,14 @@ export class ClubAudioEngine {
     echoDelay.delayTime.value = noteMs(this.bpm, 8, "dotted") / 1000;
     const echoHP = ctx.createBiquadFilter();
     echoHP.type = "highpass";
-    echoHP.frequency.value = 300;
+    echoHP.frequency.value = 340;
     const echoLP = ctx.createBiquadFilter();
     echoLP.type = "lowpass";
-    echoLP.frequency.value = 3000;
+    echoLP.frequency.value = 3800;
     const echoFeedback = ctx.createGain();
-    echoFeedback.gain.value = 0.34;
+    echoFeedback.gain.value = 0.32;
     const echoWet = ctx.createGain();
-    echoWet.gain.value = 0.3;
+    echoWet.gain.value = 0.28;
     const merger = ctx.createChannelMerger(2);
     const rightTap = ctx.createDelay(0.05);
     rightTap.delayTime.value = 0.012;
@@ -531,7 +538,7 @@ export class ClubAudioEngine {
     if (this.nextStepTime < now - 0.2) this.nextStepTime = now + 0.05;
     while (this.nextStepTime < now + 0.1) {
       this.scheduleStep(this.step, this.nextStepTime);
-      this.nextStepTime += this.getStepDuration();
+      this.nextStepTime += this.getSwungStepDuration(this.step);
       this.step += 1;
       if (this.step >= 16) {
         this.step = 0;
@@ -542,14 +549,19 @@ export class ClubAudioEngine {
 
   private scheduleStep(step: number, time: number): void {
     const isKick = KICK[step] === 1;
+    const barInCycle = this.bar % 4;
     if (isKick) this.playKick(time);
-    if (SUB[step]) this.playBass(SUB_NOTE[step] ?? F1, time);
-    if (HAT[step]) this.playHat(time, false, step);
-    if (GHOST[step]) this.playHat(time, true, step);
-    if (CLAP[step]) this.playClap(time);
-    const barInPattern = this.bar % 2;
-    if ((barInPattern === 0 && step === 6) || (barInPattern === 1 && step === 14)) this.playStab(time);
-    const cycleStep = (this.bar % 4) * 16 + step;
+    const bassHz = BASS_BARS[barInCycle]?.[step] ?? 0;
+    if (bassHz) this.playBass(bassHz, time);
+    this.playShaker(time, SHAKER_VEL[step] ?? 0.08);
+    if (OPEN_HAT[step]) this.playOpenHat(time);
+    if (CLAP[step]) {
+      this.playClap(time);
+      this.playRim(time);
+    }
+    if ((barInCycle === 0 && step === 6) || (barInCycle === 2 && step === 14)) this.playStab(time);
+    if (barInCycle === 3 && step >= 12) this.playTom(time, step);
+    const cycleStep = barInCycle * 16 + step;
     for (const chop of VOCAL_PATTERN) if (chop.step === cycleStep) this.playVocalChop(chop, time);
     this.beatQueue.push({
       step,
@@ -595,78 +607,97 @@ export class ClubAudioEngine {
     if (!this.ctx || !this.kickBus || !this.voiceBus || !this.duck || !this.noise) return;
     const osc = this.ctx.createOscillator();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(175, time);
-    osc.frequency.exponentialRampToValueAtTime(46.249, time + 0.048);
+    osc.frequency.setValueAtTime(160, time);
+    osc.frequency.exponentialRampToValueAtTime(50, time + 0.038);
     const amp = this.ctx.createGain();
     amp.gain.setValueAtTime(0.0001, time);
-    amp.gain.exponentialRampToValueAtTime(1.0, time + 0.002);
-    amp.gain.exponentialRampToValueAtTime(0.001, time + 0.24);
+    amp.gain.exponentialRampToValueAtTime(1.05, time + 0.002);
+    amp.gain.exponentialRampToValueAtTime(0.001, time + 0.17);
     osc.connect(amp);
     amp.connect(this.kickBus);
     osc.start(time);
-    osc.stop(time + 0.26);
+    osc.stop(time + 0.19);
     this.track(osc);
 
     const click = this.ctx.createBufferSource();
     click.buffer = this.noise;
     const bp = this.ctx.createBiquadFilter();
     bp.type = "bandpass";
-    bp.frequency.value = 2800;
-    bp.Q.value = 0.9;
+    bp.frequency.value = 3200;
+    bp.Q.value = 1.1;
     const clickGain = this.ctx.createGain();
-    clickGain.gain.setValueAtTime(0.42, time);
-    clickGain.gain.exponentialRampToValueAtTime(0.001, time + 0.009);
+    clickGain.gain.setValueAtTime(0.5, time);
+    clickGain.gain.exponentialRampToValueAtTime(0.001, time + 0.008);
     click.connect(bp);
     bp.connect(clickGain);
     clickGain.connect(this.voiceBus);
     click.start(time);
-    click.stop(time + 0.012);
+    click.stop(time + 0.01);
     this.track(click);
 
-    const recover = 0.6 * (60 / this.bpm);
+    const recover = 0.55 * (60 / this.bpm);
     this.duck.gain.cancelScheduledValues(time);
-    this.duck.gain.setTargetAtTime(0.2, time, 0.008);
-    this.duck.gain.setTargetAtTime(1, time + 0.008, recover / 3);
+    this.duck.gain.setTargetAtTime(0.18, time, 0.007);
+    this.duck.gain.setTargetAtTime(1, time + 0.007, recover / 3);
     if (this.vocalDuck) {
       this.vocalDuck.gain.cancelScheduledValues(time);
-      this.vocalDuck.gain.setTargetAtTime(0.55, time, 0.008);
-      this.vocalDuck.gain.setTargetAtTime(0.9, time + 0.008, recover / 3);
+      this.vocalDuck.gain.setTargetAtTime(0.58, time, 0.007);
+      this.vocalDuck.gain.setTargetAtTime(0.92, time + 0.007, recover / 3);
     }
   }
 
   private playBass(hz: number, time: number): void {
     if (!this.ctx || !this.subLP || !this.midDrive || !this.duck) return;
     const stepDur = this.getStepDuration();
-    this.playSineVoice(hz, time, stepDur * 1.5, 0.72, this.subLP);
+    const dur = Math.min(0.11, stepDur * 0.92);
+
+    this.playSineVoice(hz, time, dur * 1.15, 0.78, this.subLP);
+
+    const carrier = this.ctx.createOscillator();
+    carrier.type = "sine";
+    carrier.frequency.setValueAtTime(hz * 2, time);
+    const modulator = this.ctx.createOscillator();
+    modulator.type = "sine";
+    modulator.frequency.setValueAtTime(hz * 2, time);
+    const modGain = this.ctx.createGain();
+    modGain.gain.setValueAtTime(hz * 6.4, time);
+    modGain.gain.exponentialRampToValueAtTime(hz * 0.55, time + 0.055);
+    modulator.connect(modGain);
+    modGain.connect(carrier.frequency);
 
     const lp = this.ctx.createBiquadFilter();
     lp.type = "lowpass";
-    lp.Q.value = 6;
-    lp.frequency.setValueAtTime(420, time);
-    lp.frequency.exponentialRampToValueAtTime(260, time + 0.09);
+    lp.Q.value = 8.5;
+    lp.frequency.setValueAtTime(Math.min(1800, Math.max(420, hz * 8)), time);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(180, hz * 3.2), time + 0.07);
     lp.connect(this.midDrive);
 
-    const dur = stepDur * 1.35;
-    const layers: Array<[OscillatorType, number]> = [
-      ["sawtooth", 0.34],
-      ["square", 0.18],
-    ];
-    for (const [type, g] of layers) {
-      const o = this.ctx.createOscillator();
-      o.type = type;
-      o.frequency.value = hz * 2;
-      const a = this.ctx.createGain();
-      a.gain.setValueAtTime(0.0001, time);
-      a.gain.exponentialRampToValueAtTime(g, time + 0.004);
-      a.gain.exponentialRampToValueAtTime(g * 0.6, time + 0.07);
-      a.gain.setValueAtTime(g * 0.6, time + Math.max(0.08, dur - 0.03));
-      a.gain.exponentialRampToValueAtTime(0.001, time + dur);
-      o.connect(a);
-      a.connect(lp);
-      o.start(time);
-      o.stop(time + dur + 0.02);
-      this.track(o);
-    }
+    const amp = this.ctx.createGain();
+    amp.gain.setValueAtTime(0.0001, time);
+    amp.gain.exponentialRampToValueAtTime(0.42, time + 0.003);
+    amp.gain.exponentialRampToValueAtTime(0.001, time + dur);
+    carrier.connect(amp);
+    amp.connect(lp);
+
+    const mid = this.ctx.createOscillator();
+    mid.type = "triangle";
+    mid.frequency.value = hz * 4;
+    const midAmp = this.ctx.createGain();
+    midAmp.gain.setValueAtTime(0.0001, time);
+    midAmp.gain.exponentialRampToValueAtTime(0.16, time + 0.003);
+    midAmp.gain.exponentialRampToValueAtTime(0.001, time + dur * 0.85);
+    mid.connect(midAmp);
+    midAmp.connect(lp);
+
+    carrier.start(time);
+    modulator.start(time);
+    mid.start(time);
+    carrier.stop(time + dur + 0.02);
+    modulator.stop(time + dur + 0.02);
+    mid.stop(time + dur + 0.02);
+    this.track(carrier);
+    this.track(modulator);
+    this.track(mid);
   }
 
   private playSineVoice(hz: number, time: number, dur: number, gainValue: number, dest: AudioNode): void {
@@ -676,8 +707,7 @@ export class ClubAudioEngine {
     osc.frequency.value = hz;
     const gain = this.ctx.createGain();
     gain.gain.setValueAtTime(0.0001, time);
-    gain.gain.exponentialRampToValueAtTime(gainValue, time + 0.006);
-    gain.gain.setValueAtTime(gainValue, time + Math.max(0.02, dur - 0.03));
+    gain.gain.exponentialRampToValueAtTime(gainValue, time + 0.005);
     gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
     osc.connect(gain);
     gain.connect(dest);
@@ -690,9 +720,9 @@ export class ClubAudioEngine {
     if (!this.ctx || !this.vocalGate || !this.noise || this.vocalBp.length < 3) return;
     const formant = FORMANTS[chop.vowel];
     for (let i = 0; i < 3; i += 1) {
-      this.vocalBp[i]!.frequency.setTargetAtTime(formant.f[i]!, time, 0.012);
+      this.vocalBp[i]!.frequency.setTargetAtTime(formant.f[i]!, time, 0.01);
       this.vocalBp[i]!.Q.value = formant.q[i]!;
-      this.vocalGains[i]!.gain.setTargetAtTime(formant.g[i]!, time, 0.012);
+      this.vocalGains[i]!.gain.setTargetAtTime(formant.g[i]!, time, 0.01);
     }
 
     const osc = this.ctx.createOscillator();
@@ -700,27 +730,27 @@ export class ClubAudioEngine {
     else osc.type = "sawtooth";
     if (chop.glideFrom) {
       osc.frequency.setValueAtTime(chop.glideFrom, time);
-      osc.frequency.exponentialRampToValueAtTime(chop.note, time + 0.04);
+      osc.frequency.exponentialRampToValueAtTime(chop.note, time + 0.035);
     } else {
       osc.frequency.setValueAtTime(chop.note, time);
     }
     const vibrato = this.ctx.createOscillator();
-    vibrato.frequency.value = 5.2;
+    vibrato.frequency.value = 5.6;
     const vibGain = this.ctx.createGain();
     vibGain.gain.setValueAtTime(0, time);
-    vibGain.gain.setValueAtTime(3.5, time + 0.06);
+    vibGain.gain.setValueAtTime(2.8, time + 0.05);
     vibrato.connect(vibGain);
     vibGain.connect(osc.frequency);
     const srcGain = this.ctx.createGain();
-    srcGain.gain.value = 0.5 * chop.vel;
+    srcGain.gain.value = 0.54 * chop.vel;
     osc.connect(srcGain);
     for (const bp of this.vocalBp) srcGain.connect(bp);
 
-    const gate = chop.len * this.getStepDuration() * 0.85;
+    const gate = chop.len * this.getStepDuration() * 0.72;
     this.vocalGate.gain.cancelScheduledValues(time);
     this.vocalGate.gain.setValueAtTime(0.0001, time);
-    this.vocalGate.gain.linearRampToValueAtTime(0.9, time + 0.006);
-    this.vocalGate.gain.setValueAtTime(0.9, time + Math.max(0.01, gate - 0.025));
+    this.vocalGate.gain.linearRampToValueAtTime(0.94, time + 0.004);
+    this.vocalGate.gain.setValueAtTime(0.94, time + Math.max(0.01, gate - 0.018));
     this.vocalGate.gain.linearRampToValueAtTime(0.0001, time + gate);
 
     osc.start(time);
@@ -734,10 +764,10 @@ export class ClubAudioEngine {
     breath.buffer = this.noise;
     const bp = this.ctx.createBiquadFilter();
     bp.type = "bandpass";
-    bp.frequency.value = 2200;
+    bp.frequency.value = 2600;
     bp.Q.value = 0.8;
     const breathGain = this.ctx.createGain();
-    breathGain.gain.value = 0.06 * chop.vel;
+    breathGain.gain.value = 0.055 * chop.vel;
     breath.connect(bp);
     bp.connect(breathGain);
     breathGain.connect(this.vocalBp[0]!);
@@ -746,25 +776,48 @@ export class ClubAudioEngine {
     this.track(breath);
   }
 
-  private playHat(time: number, ghost: boolean, step: number): void {
+  private playShaker(time: number, velocity: number): void {
     if (!this.ctx || !this.voiceBus || !this.noise) return;
     const src = this.ctx.createBufferSource();
     src.buffer = this.noise;
-    const bp = this.ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.value = 9000;
-    bp.Q.value = 0.8;
     const hp = this.ctx.createBiquadFilter();
     hp.type = "highpass";
-    hp.frequency.value = 6500;
+    hp.frequency.value = 7800;
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 9800;
+    bp.Q.value = 0.7;
     const gain = this.ctx.createGain();
-    const velocity = ghost ? 0.08 + ((step * 7) % 5) * 0.008 : 0.32;
-    const decay = ghost ? 0.022 : 0.055;
-    gain.gain.setValueAtTime(velocity * 0.6, time);
+    const decay = 0.026;
+    gain.gain.setValueAtTime(velocity, time);
     gain.gain.exponentialRampToValueAtTime(0.001, time + decay);
-    src.connect(bp);
-    bp.connect(hp);
-    hp.connect(gain);
+    src.connect(hp);
+    hp.connect(bp);
+    bp.connect(gain);
+    gain.connect(this.voiceBus);
+    src.start(time);
+    src.stop(time + decay + 0.01);
+    this.track(src);
+  }
+
+  private playOpenHat(time: number): void {
+    if (!this.ctx || !this.voiceBus || !this.noise) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noise;
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 7000;
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 9200;
+    bp.Q.value = 0.65;
+    const gain = this.ctx.createGain();
+    const decay = 0.12;
+    gain.gain.setValueAtTime(0.28, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + decay);
+    src.connect(hp);
+    hp.connect(bp);
+    bp.connect(gain);
     gain.connect(this.voiceBus);
     src.start(time);
     src.stop(time + decay + 0.01);
@@ -775,7 +828,7 @@ export class ClubAudioEngine {
     if (!this.ctx || !this.voiceBus || !this.noise) return;
     const hp = this.ctx.createBiquadFilter();
     hp.type = "highpass";
-    hp.frequency.value = 700;
+    hp.frequency.value = 900;
     hp.connect(this.voiceBus);
     const burst = (offset: number, decay: number, freq: number, gainValue: number) => {
       const src = this.ctx!.createBufferSource();
@@ -783,10 +836,10 @@ export class ClubAudioEngine {
       const bp = this.ctx!.createBiquadFilter();
       bp.type = "bandpass";
       bp.frequency.value = freq;
-      bp.Q.value = 1.2;
+      bp.Q.value = 1.3;
       const gain = this.ctx!.createGain();
       const start = time + offset;
-      gain.gain.setValueAtTime(gainValue * 0.55, start);
+      gain.gain.setValueAtTime(gainValue, start);
       gain.gain.exponentialRampToValueAtTime(0.001, start + decay);
       src.connect(bp);
       bp.connect(gain);
@@ -795,38 +848,106 @@ export class ClubAudioEngine {
       src.stop(start + decay + 0.01);
       this.track(src);
     };
-    burst(0, 0.012, 1400, 0.5);
-    burst(0.011, 0.012, 1400, 0.5);
-    burst(0.022, 0.012, 1400, 0.5);
-    burst(0.022, 0.14, 1800, 0.35);
+    burst(0, 0.01, 1600, 0.42);
+    burst(0.01, 0.01, 1700, 0.4);
+    burst(0.02, 0.01, 1800, 0.4);
+    burst(0.02, 0.11, 2100, 0.32);
+  }
+
+  private playRim(time: number): void {
+    if (!this.ctx || !this.voiceBus || !this.noise) return;
+    const osc = this.ctx.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(1680, time);
+    osc.frequency.exponentialRampToValueAtTime(920, time + 0.03);
+    const amp = this.ctx.createGain();
+    amp.gain.setValueAtTime(0.0001, time);
+    amp.gain.exponentialRampToValueAtTime(0.22, time + 0.001);
+    amp.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
+    osc.connect(amp);
+    amp.connect(this.voiceBus);
+    osc.start(time);
+    osc.stop(time + 0.05);
+    this.track(osc);
+
+    const click = this.ctx.createBufferSource();
+    click.buffer = this.noise;
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 2400;
+    bp.Q.value = 1.4;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.18, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.018);
+    click.connect(bp);
+    bp.connect(gain);
+    gain.connect(this.voiceBus);
+    click.start(time);
+    click.stop(time + 0.02);
+    this.track(click);
+  }
+
+  private playTom(time: number, step: number): void {
+    if (!this.ctx || !this.voiceBus || !this.noise) return;
+    const startHz = step % 2 === 0 ? 210 : 168;
+    const endHz = step % 2 === 0 ? 118 : 92;
+    const osc = this.ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(startHz, time);
+    osc.frequency.exponentialRampToValueAtTime(endHz, time + 0.08);
+    const amp = this.ctx.createGain();
+    amp.gain.setValueAtTime(0.0001, time);
+    amp.gain.exponentialRampToValueAtTime(0.34, time + 0.003);
+    amp.gain.exponentialRampToValueAtTime(0.001, time + 0.14);
+    osc.connect(amp);
+    amp.connect(this.voiceBus);
+    osc.start(time);
+    osc.stop(time + 0.16);
+    this.track(osc);
+
+    const slap = this.ctx.createBufferSource();
+    slap.buffer = this.noise;
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 1400;
+    bp.Q.value = 1.1;
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.12, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.03);
+    slap.connect(bp);
+    bp.connect(gain);
+    gain.connect(this.voiceBus);
+    slap.start(time);
+    slap.stop(time + 0.04);
+    this.track(slap);
   }
 
   private playStab(time: number): void {
     if (!this.ctx || !this.voiceBus || !this.delay) return;
     const filter = this.ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.Q.value = 3;
-    filter.frequency.setValueAtTime(1600, time);
-    filter.frequency.exponentialRampToValueAtTime(900, time + 0.18);
+    filter.Q.value = 4;
+    filter.frequency.setValueAtTime(2400, time);
+    filter.frequency.exponentialRampToValueAtTime(1100, time + 0.14);
     const dry = this.ctx.createGain();
-    dry.gain.value = 0.28;
+    dry.gain.value = 0.22;
     filter.connect(dry);
     dry.connect(this.voiceBus);
     filter.connect(this.delay);
 
     for (const hz of STAB) {
-      for (const cents of [-7, 7]) {
+      for (const cents of [-6, 6]) {
         const osc = this.ctx.createOscillator();
         osc.type = "sawtooth";
         osc.frequency.value = hz * 2 ** (cents / 1200);
         const gain = this.ctx.createGain();
         gain.gain.setValueAtTime(0.0001, time);
-        gain.gain.exponentialRampToValueAtTime(0.12, time + 0.004);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.1, time + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
         osc.connect(gain);
         gain.connect(filter);
         osc.start(time);
-        osc.stop(time + 0.24);
+        osc.stop(time + 0.18);
         this.track(osc);
       }
     }

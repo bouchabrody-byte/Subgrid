@@ -1,6 +1,6 @@
 # SUBGRID
 
-Free Tech House & Ableton Live 12 producer toolkit for dark, hypnotic club records.
+Free Tech House & Ableton Live 12 producer toolkit for club records.
 
 ## What it does
 

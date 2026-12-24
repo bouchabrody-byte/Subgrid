@@ -6,16 +6,11 @@ export function Hero() {
   return (
     <section className="home-hero">
       <div className="home-hero__copy">
-        <p className="kicker">Ableton Live 12 · dark club tech house</p>
-        <h1>
-          Lock the groove
-          <br />
-          before the drop.
-        </h1>
+        <p className="kicker">Ableton Live 12 · Tech House</p>
+        <h1>Built for Tech House.</h1>
         <p className="home-hero__sub">
-          Club-calibrated timing, kick and sub tuning, arrangement locators, and a club-readiness
-          checklist for hypnotic festival tech house — plus the rack of plugins and gear we actually
-          reach for.
+          BPM timing calculator, kick and sub tuning map, Ableton Live 12 arrangement locators,
+          mixdown checklist, and curated studio plugins—all in one place.
         </p>
         <ClubControls />
         <div className="home-hero__ctas">

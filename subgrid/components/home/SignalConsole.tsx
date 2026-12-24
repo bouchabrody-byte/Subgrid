@@ -13,7 +13,7 @@ const LABELS = ["DJ INTRO", "GROOVE", "DROP 1", "BREAK", "BUILD", "DROP 2", "OUT
 export function SignalConsole() {
   const club = useClub();
   const bpm = club.bpm;
-  const key = readKey("F#", 1);
+  const key = readKey("G", 1);
   const preset = PRESETS[0]!;
   const bars = preset.sections.reduce((sum, section) => sum + section.bars, 0);
 
@@ -57,7 +57,7 @@ export function SignalConsole() {
       </div>
       <div className="signal-console__cells">
         <div>
-          <span>SUB · F#1</span>
+          <span>SUB · G1</span>
           <b>{key.fundamental.toFixed(3)} Hz</b>
         </div>
         <div>
