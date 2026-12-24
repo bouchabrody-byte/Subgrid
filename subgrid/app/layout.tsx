@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { ClubAudioProvider } from "@/components/club/ClubAudioProvider";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { VisitTracker } from "@/components/VisitTracker";
 import "./globals.css";
 
 const plexSans = localFont({
@@ -49,7 +53,14 @@ export default function RootLayout({
         <meta name="twitter:title" content="SUBGRID" />
         <meta name="twitter:image" content="/og.jpg" />
       </head>
-      <body className={`${plexSans.variable} ${plexMono.variable} antialiased`}>{children}</body>
+      <body className={`${plexSans.variable} ${plexMono.variable} antialiased`}>
+        <VisitTracker />
+        <ClubAudioProvider>
+          <SiteHeader />
+          <div className="shell">{children}</div>
+          <SiteFooter />
+        </ClubAudioProvider>
+      </body>
     </html>
   );
 }

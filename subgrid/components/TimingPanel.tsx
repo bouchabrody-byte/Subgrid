@@ -16,9 +16,10 @@ export function TimingPanel({ bpm }: { bpm: number }) {
   const copies = liveCopies(bpm);
 
   return (
-    <section className="section" id="timing">
+    <section className="section" id="bpm">
       <div className="section-head">
         <div>
+          <p className="kicker">T-01</p>
           <h2>BPM, delay, reverb & sidechain</h2>
           <p>
             Exact millisecond and Hertz values for straight, dotted, and triplet subdivisions.
@@ -28,6 +29,25 @@ export function TimingPanel({ bpm }: { bpm: number }) {
         <CopyButton value={delaySheet(bpm)} label="Copy delay sheet" />
       </div>
 
+      <div className="timing-summary">
+        {[
+          ["1/4", 4, "straight"],
+          ["1/8", 8, "straight"],
+          ["1/8D", 8, "dotted"],
+          ["1/16", 16, "straight"],
+        ].map(([label, division, feel]) => {
+          const row = rows.find((item) => item.division === division);
+          const ms = feel === "dotted" ? row?.dottedMs : row?.straightMs;
+          return (
+            <div key={String(label)}>
+              <span>{label}</span>
+              <b>{formatMs(ms ?? 0)} ms</b>
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="swipe-hint">Swipe table →</p>
       <div className="panel table-wrap">
         <table>
           <thead>
@@ -43,7 +63,7 @@ export function TimingPanel({ bpm }: { bpm: number }) {
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.division}>
+              <tr key={row.division} className={row.division === 8 || row.division === 16 ? "is-focus" : ""}>
                 <td>{row.label}</td>
                 <td>{formatMs(row.straightMs)}</td>
                 <td>{formatHz(row.straightHz)}</td>

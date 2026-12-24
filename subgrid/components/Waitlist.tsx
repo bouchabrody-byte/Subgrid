@@ -28,7 +28,7 @@ export function Waitlist() {
           <p className="note">
             Join for the free rack and template pack, plus early access to the $7/mo Pro Toolkit:
             custom MIDI rolling-bass generator, saved presets, and unlimited arrangement exports.
-            The free calculators on this page stay free.
+            The free calculators in Tools stay free.
           </p>
           {signups != null && signups >= SIGNUP_BADGE_MIN ? (
             <p className="note" style={{ marginTop: 12, fontFamily: "var(--font-plex-mono), monospace" }}>

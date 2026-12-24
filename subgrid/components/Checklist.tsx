@@ -5,6 +5,7 @@ import { CHECKLIST, CHECKLIST_STORAGE_KEY } from "@/lib/checklist";
 
 export function Checklist() {
   const [done, setDone] = useState<Record<string, boolean>>({});
+  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     try {
@@ -23,6 +24,16 @@ export function Checklist() {
     });
   }
 
+  function resetChecklist() {
+    setDone({});
+    setConfirmReset(false);
+    try {
+      window.localStorage.removeItem(CHECKLIST_STORAGE_KEY);
+    } catch {
+      /* storage can be blocked */
+    }
+  }
+
   const completed = useMemo(
     () => CHECKLIST.filter((item) => done[item.id]).length,
     [done],
@@ -30,9 +41,10 @@ export function Checklist() {
   const ratio = completed / CHECKLIST.length;
 
   return (
-    <section className="section" id="checklist">
+    <section className="section" id="mixdown">
       <div className="section-head">
         <div>
+          <p className="kicker">T-04</p>
           <h2>Mixdown & club-readiness checklist</h2>
           <p>
             Pre-master checks for loudness, true peak, mono low end, kick-to-sub headroom, and
@@ -43,27 +55,55 @@ export function Checklist() {
           <b style={{ fontSize: 28 }}>
             {completed}/{CHECKLIST.length}
           </b>
+          {completed === CHECKLIST.length ? <span className="club-ready">Club-ready.</span> : null}
         </div>
       </div>
       <div className="progress" aria-hidden="true">
         <i style={{ width: `${ratio * 100}%` }} />
       </div>
-      <div className="checks">
-        {CHECKLIST.map((item) => {
-          const checked = Boolean(done[item.id]);
-          return (
-            <label className={`check ${checked ? "done" : ""}`} key={item.id}>
-              <input type="checkbox" checked={checked} onChange={() => toggle(item.id)} />
+      {confirmReset ? (
+        <p className="note">
+          Reset?{" "}
+          <button type="button" className="ghost" onClick={resetChecklist}>
+            Yes
+          </button>{" "}
+          <button type="button" className="ghost" onClick={() => setConfirmReset(false)}>
+            Cancel
+          </button>
+        </p>
+      ) : (
+        <button type="button" className="ghost" onClick={() => setConfirmReset(true)}>
+          Reset checklist
+        </button>
+      )}
+      {[...new Set(CHECKLIST.map((item) => item.group))].map((group) => {
+        const items = CHECKLIST.filter((item) => item.group === group);
+        const groupDone = items.filter((item) => done[item.id]).length;
+        return (
+          <div className="check-group" key={group}>
+            <div className="check-group__head">
+              <h3>{group}</h3>
               <span>
-                <strong>
-                  {item.group} · {item.title}
-                </strong>
-                <span className="note">{item.detail}</span>
+                {groupDone}/{items.length}
               </span>
-            </label>
-          );
-        })}
-      </div>
+            </div>
+            <div className="checks">
+              {items.map((item) => {
+                const checked = Boolean(done[item.id]);
+                return (
+                  <label className={`check ${checked ? "done" : ""}`} key={item.id}>
+                    <input type="checkbox" checked={checked} onChange={() => toggle(item.id)} />
+                    <span>
+                      <strong>{item.title}</strong>
+                      <span className="note">{item.detail}</span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
     </section>
   );
 }

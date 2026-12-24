@@ -32,6 +32,7 @@ export function Arrangement({ bpm }: { bpm: number }) {
     <section className="section" id="arrangement">
       <div className="section-head">
         <div>
+          <p className="kicker">T-03</p>
           <h2>Tech house arrangement blueprint</h2>
           <p>
             Bar-by-bar timeline synced to {bpm} BPM. Switch presets, inspect each section, and
@@ -58,8 +59,9 @@ export function Arrangement({ bpm }: { bpm: number }) {
         ))}
       </div>
       <p className="note" style={{ marginBottom: 12 }}>
-        {preset.summary} Length {formatClock(barsToSeconds(bpm, bars))} · {bars} bars.
+        {preset.summary} Length {bars} bars · {formatClock(barsToSeconds(bpm, bars))}.
       </p>
+      <p className="swipe-hint">Swipe timeline →</p>
 
       <div className="panel">
         <div className="timeline">
