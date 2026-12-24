@@ -5,7 +5,9 @@ import { Arrangement } from "@/components/Arrangement";
 import { Checklist } from "@/components/Checklist";
 import { GearWall } from "@/components/GearWall";
 import { KeyMap } from "@/components/KeyMap";
+import { SignupForm } from "@/components/SignupForm";
 import { TimingPanel } from "@/components/TimingPanel";
+import { VisitTracker } from "@/components/VisitTracker";
 import { Waitlist } from "@/components/Waitlist";
 import { BPM_DEFAULT, BPM_MAX, BPM_MIN, BPM_PRESETS, clampBpm } from "@/lib/timing";
 
@@ -97,6 +99,13 @@ export function Toolkit() {
               <span>Quarter ms</span>
             </div>
           </div>
+          <div className="hero-capture" id="hero-signup">
+            <p className="hero-capture-label">
+              <span className="kicker">Free pack + Pro waitlist</span>
+              Get the free Dark Tech House Ableton 12 rack &amp; template pack.
+            </p>
+            <SignupForm variant="hero" idPrefix="hero" />
+          </div>
         </section>
 
         <TimingPanel bpm={bpm} />
@@ -105,6 +114,7 @@ export function Toolkit() {
         <Checklist />
         <GearWall />
         <Waitlist />
+        <VisitTracker />
 
         <footer className="footer">
           SUBGRID is a free producer workspace for dark, rolling tech house. Timing math assumes

@@ -26,7 +26,7 @@ Local signups and clicks persist in `.pglite/`. Published hosting uses Postgres 
 
 ## Owner stats
 
-`GET /api/stats` returns aggregate signup and click counts only. It never returns email addresses.
+`GET /api/stats` returns aggregate signup, click, and visit counts plus signupRate and ctr. It never returns email addresses.
 
 ## Scripts
 

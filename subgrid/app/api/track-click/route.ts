@@ -25,7 +25,8 @@ export async function POST(request: Request) {
 
   let body: unknown;
   try {
-    body = await request.json();
+    const text = await request.text();
+    body = JSON.parse(text);
   } catch {
     return Response.json({ ok: false, error: "Send a JSON body with an item id." }, { status: 400 });
   }

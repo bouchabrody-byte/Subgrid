@@ -725,17 +725,69 @@ th {
   }
 }
 
+.hero-capture {
+  margin-top: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(212, 255, 74, 0.08), transparent 42%), var(--panel);
+  border: 1px solid var(--line-strong);
+  display: grid;
+  gap: 10px;
+}
+.hero .hero-capture-label { margin: 0; max-width: none; font-size: 14px; color: var(--muted); }
+.hero-capture-label .kicker { display: block; margin: 0 0 4px; }
+.hero .hero-capture .status { margin: 0; max-width: none; font-size: 14px; }
+.signup-form { display: grid; gap: 10px; align-content: start; }
+.signup-form input[type="email"] {
+  background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); padding: 12px;
+}
+.signup-form.hero-variant { grid-template-columns: minmax(0, 1fr) auto; }
+.signup-form.hero-variant .intent-picker,
+.signup-form.hero-variant .status { grid-column: 1 / -1; }
+.intent-picker { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.gear-open { display: inline-block; justify-self: start; text-decoration: none; text-align: center; }
+.gear-open:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+
 @media (max-width: 640px) {
   .wrap {
     width: min(1180px, calc(100% - 20px));
   }
 
   .hero {
-    padding-top: 28px;
+    padding: 16px 0 16px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero > p {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  .kicker {
+    margin-bottom: 8px;
+  }
+
+  .bpm-dock {
+    margin-top: 14px;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .hero-capture {
+    margin-top: 12px;
+    padding: 12px;
   }
 
   .topbar-inner {
     display: grid;
-    padding: 10px 0;
+    padding: 8px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .signup-form.hero-variant {
+    grid-template-columns: 1fr;
   }
 }
