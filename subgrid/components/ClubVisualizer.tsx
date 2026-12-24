@@ -16,19 +16,33 @@ export function ClubVisualizer() {
     if (!ctx) return;
     let frame = 0;
     const freq = new Uint8Array(64);
+    let gradient: CanvasGradient | null = null;
+    let lastSize = "";
 
     const draw = (now: number) => {
       const parent = canvas.parentElement;
-      const width = parent?.clientWidth ?? canvas.clientWidth;
+      const width = Math.floor(canvas.getBoundingClientRect().width) || parent?.clientWidth || 0;
+      if (width <= 0) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
       const mobile = window.innerWidth < 768;
       const bars = mobile ? 24 : 32;
       const height = mobile ? 56 : 72;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const sizeKey = `${width}x${height}x${dpr}`;
       if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
-        canvas.style.width = `${width}px`;
         canvas.style.height = `${height}px`;
+      }
+      if (lastSize !== sizeKey) {
+        gradient = ctx.createLinearGradient(0, height, 0, 0);
+        gradient.addColorStop(0, "#8b5cf6");
+        gradient.addColorStop(0.45, "#00f0ff");
+        gradient.addColorStop(0.8, "#d4ff4a");
+        gradient.addColorStop(1, "#ff2bd6");
+        lastSize = sizeKey;
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
@@ -50,7 +64,7 @@ export function ClubVisualizer() {
         const live = isPlaying ? (freq[Math.max(0, bin)] ?? 0) / 255 : 0.08 + 0.06 * (0.5 + 0.5 * Math.sin(now / 900 + i));
         const h = Math.max(2, live * (height - 8));
         const x = i * (barW + gap);
-        ctx.fillStyle = isPlaying ? "#d4ff4a" : "rgba(212,255,74,.35)";
+        ctx.fillStyle = isPlaying && gradient ? gradient : "rgba(0,240,255,.30)";
         ctx.fillRect(x, height - h, barW, h);
         if (isPlaying) {
           if (h >= (peaks.current[i] ?? 0)) {
@@ -59,7 +73,7 @@ export function ClubVisualizer() {
           } else if (now > (holdUntil.current[i] ?? 0)) {
             peaks.current[i] = Math.max(h, (peaks.current[i] ?? 0) - 0.6 * (height / 60));
           }
-          ctx.fillStyle = "#ffb020";
+          ctx.fillStyle = i % 2 === 0 ? "#ff8a00" : "#ff2bd6";
           ctx.fillRect(x, height - (peaks.current[i] ?? 0) - 2, barW, 2);
         }
       }
@@ -69,8 +83,16 @@ export function ClubVisualizer() {
       frame = requestAnimationFrame(draw);
     };
 
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(draw);
+    });
+    observer.observe(canvas);
     frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [isPlaying, reducedMotion, getEngine]);
 
   return (

@@ -27,17 +27,25 @@ export function SignalConsole() {
         </span>
       </div>
       <div className="signal-console__bpm">
-        <div className={`pulse-ring ${club.reducedMotion || !club.isPlaying ? "is-static" : ""}`}>
-          <b>{bpm}</b>
-          <span>BPM</span>
+        <div className="readout readout--bpm">
+          <div className={`pulse-ring ${club.reducedMotion || !club.isPlaying ? "is-static" : ""}`}>
+            <b className="readout__value">{bpm}</b>
+            <span className="readout__label">BPM</span>
+          </div>
         </div>
-        <div>
-          <b>{formatMs(noteMs(bpm, 4, "straight"))} ms</b>
-          <span>1/4</span>
+        <div className="readout">
+          <b className="readout__value">
+            {formatMs(noteMs(bpm, 4, "straight"))}
+            <span className="readout__unit">ms</span>
+          </b>
+          <span className="readout__label">1/4</span>
         </div>
-        <div>
-          <b>{formatMs(noteMs(bpm, 8, "dotted"))} ms</b>
-          <span>1/8D</span>
+        <div className="readout">
+          <b className="readout__value">
+            {formatMs(noteMs(bpm, 8, "dotted"))}
+            <span className="readout__unit">ms</span>
+          </b>
+          <span className="readout__label">1/8D</span>
         </div>
       </div>
       <div className="beat-leds" aria-hidden="true">

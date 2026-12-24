@@ -1,6 +1,7 @@
 "use client";
 
 import { useClub } from "@/components/club/ClubAudioProvider";
+import { ClubVolume } from "@/components/home/ClubVolume";
 
 export function ClubControls() {
   const club = useClub();
@@ -67,6 +68,7 @@ export function ClubControls() {
         <i className={`led ${club.lightsOn ? "on" : ""}`} />
         LIGHTS {club.lightsOn ? "ON" : "OFF"}
       </button>
+      <ClubVolume />
       <p className="sr-only" aria-live="polite">
         {playing ? `Club groove playing at ${club.bpm} BPM` : "Club groove paused"}
       </p>

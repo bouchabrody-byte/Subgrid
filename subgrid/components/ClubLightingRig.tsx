@@ -58,11 +58,19 @@ export function ClubLightingRig() {
       aria-hidden="true"
     >
       <div className="club-rig__wash" />
+      <div className="club-rig__ceiling" />
       <div className="club-rig__truss">
-        <span className="beam beam--lime beam--l1" />
-        <span className="beam beam--amber beam--l2" />
+        <span className="beam beam--cyan beam--l1" />
+        <span className="beam beam--magenta beam--l2" />
+        <span className="beam beam--violet beam--c1" />
         <span className="beam beam--lime beam--r1" />
         <span className="beam beam--amber beam--r2" />
+      </div>
+      <div className="club-rig__lasers">
+        <span className="laser laser--cyan laser--1" />
+        <span className="laser laser--magenta laser--2" />
+        <span className="laser laser--lime laser--3" />
+        <span className="laser laser--violet laser--4" />
       </div>
       <div className="club-rig__floor" />
       <div className="club-rig__haze" />

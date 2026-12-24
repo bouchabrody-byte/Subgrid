@@ -20,6 +20,7 @@ export type ClubState = {
   isPlaying: boolean;
   bpm: number;
   lightsOn: boolean;
+  volume: number;
   reducedMotion: boolean;
   beat: number;
   step: number;
@@ -32,11 +33,13 @@ export type ClubActions = {
   pause(): void;
   setBpm(next: number): void;
   setLights(on: boolean): void;
+  setVolume(next: number): void;
   getEngine(): ClubAudioEngine | null;
 };
 
 const ClubContext = createContext<(ClubState & ClubActions) | null>(null);
 const LIGHTS_KEY = "subgrid:lights";
+const VOLUME_KEY = "subgrid:volume";
 
 type EngineModule = typeof import("@/lib/club-audio-engine");
 
@@ -45,6 +48,9 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<ClubStatus>("idle");
   const [bpm, setBpmState] = useState(128);
   const [lightsOn, setLightsOn] = useState(true);
+  const [volume, setVolumeState] = useState(0.88);
+  const volumeRef = useRef(0.88);
+  volumeRef.current = volume;
   const [reducedMotion, setReducedMotion] = useState(false);
   const [beat, setBeat] = useState(-1);
   const [step, setStep] = useState(-1);
@@ -78,6 +84,15 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
     } catch {
       /* storage can be blocked */
     }
+    try {
+      const raw = window.localStorage.getItem(VOLUME_KEY);
+      if (raw != null) {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed)) setVolumeState(Math.min(1, Math.max(0, parsed)));
+      }
+    } catch {
+      /* storage can be blocked */
+    }
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setReducedMotion(media.matches);
     sync();
@@ -102,6 +117,7 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
           if (event.step % 4 === 0) setBeat(event.beat);
         },
       });
+      engineRef.current.setVolume(volumeRef.current);
     }
     return engineRef.current;
   }, []);
@@ -168,6 +184,17 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const setVolume = useCallback((next: number) => {
+    const v = Math.min(1, Math.max(0, next));
+    setVolumeState(v);
+    engineRef.current?.setVolume(v);
+    try {
+      window.localStorage.setItem(VOLUME_KEY, String(v));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   useEffect(() => {
     if (pathname === "/") return;
     const engine = engineRef.current;
@@ -193,6 +220,7 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
       isPlaying: status === "playing" || status === "starting",
       bpm,
       lightsOn,
+      volume,
       reducedMotion,
       beat,
       step,
@@ -202,9 +230,10 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
       pause,
       setBpm,
       setLights,
+      setVolume,
       getEngine: () => engineRef.current,
     }),
-    [status, bpm, lightsOn, reducedMotion, beat, step, supported, toggle, play, pause, setBpm, setLights],
+    [status, bpm, lightsOn, volume, reducedMotion, beat, step, supported, toggle, play, pause, setBpm, setLights, setVolume],
   );
 
   return <ClubContext.Provider value={value}>{children}</ClubContext.Provider>;
