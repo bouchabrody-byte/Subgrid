@@ -21,7 +21,6 @@ export function PacksStore() {
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
   const [unlocked, setUnlocked] = useState(false);
-  const [openBuyId, setOpenBuyId] = useState<string | null>(null);
 
   useEffect(() => {
     const audio = new Audio();
@@ -95,19 +94,10 @@ export function PacksStore() {
           elapsed={playingId === pack.id ? elapsed : 0}
           duration={playingId === pack.id ? duration : 0}
           unlocked={unlocked}
-          buyOpen={openBuyId === pack.id}
           onTogglePreview={() => void togglePreview(pack)}
           onUnlock={() => {
             setUnlocked(true);
             if (pack.downloadUrl) triggerDownload(pack.downloadUrl);
-          }}
-          onBuy={() => {
-            if (pack.checkoutUrl) {
-              sendTracking("/api/track-click", { itemId: pack.id });
-              window.open(pack.checkoutUrl, "_blank", "noopener");
-              return;
-            }
-            setOpenBuyId((current) => (current === pack.id ? null : pack.id));
           }}
         />
       ))}
@@ -122,10 +112,8 @@ function PackCard({
   elapsed,
   duration,
   unlocked,
-  buyOpen,
   onTogglePreview,
   onUnlock,
-  onBuy,
 }: {
   pack: PackItem;
   playing: boolean;
@@ -133,11 +121,11 @@ function PackCard({
   elapsed: number;
   duration: number;
   unlocked: boolean;
-  buyOpen: boolean;
   onTogglePreview: () => void;
   onUnlock: () => void;
-  onBuy: () => void;
 }) {
+  const buyLabel =
+    pack.kind === "bundle" ? `Get All 4 Packs — ${pack.priceLabel}` : `Buy Now — ${pack.priceLabel}`;
   return (
     <article className={`pack-card ${pack.kind === "bundle" ? "is-bundle" : ""}`} id={pack.id}>
       <div className="pack-card__top">
@@ -181,24 +169,15 @@ function PackCard({
           className="btn-primary pack-card__cta"
           href={pack.checkoutUrl}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           onClick={() => sendTracking("/api/track-click", { itemId: pack.id })}
+          onAuxClick={(event) => {
+            if (event.button === 1) sendTracking("/api/track-click", { itemId: pack.id });
+          }}
         >
-          Buy Now
+          {buyLabel}
         </a>
-      ) : (
-        <>
-          <button type="button" className="btn-primary pack-card__cta" onClick={onBuy}>
-            Buy Now
-          </button>
-          {buyOpen ? (
-            <div className="pack-buy-form">
-              <p>Checkout opens shortly — get the instant launch link & 15% early-access code</p>
-              <PackEmailForm idPrefix={`buy-${pack.id}`} buttonLabel="Send the launch link" />
-            </div>
-          ) : null}
-        </>
-      )}
+      ) : null}
     </article>
   );
 }

@@ -38,7 +38,7 @@ export const packs: PackItem[] = [
     blurb: "Bouncy Chris Lake / Odd Mob club weapons: punchy drums, rubber bass, and ready-to-drop hooks.",
     previewUrl: "/audio/previews/tech-house.mp3",
     downloadUrl: null,
-    checkoutUrl: null,
+    checkoutUrl: "https://subgridtools.gumroad.com/l/okqwnd",
   },
   {
     id: "afro-house",
@@ -50,7 +50,7 @@ export const packs: PackItem[] = [
     blurb: "Organic percussion, log drums, hypnotic deep grooves.",
     previewUrl: "/audio/previews/afro-house.mp3",
     downloadUrl: null,
-    checkoutUrl: null,
+    checkoutUrl: "https://subgridtools.gumroad.com/l/enxesi",
   },
   {
     id: "latin-house",
@@ -62,7 +62,7 @@ export const packs: PackItem[] = [
     blurb: "Timbales, congas, brass/piano stabs, rolling basslines.",
     previewUrl: "/audio/previews/latin-house.mp3",
     downloadUrl: null,
-    checkoutUrl: null,
+    checkoutUrl: "https://subgridtools.gumroad.com/l/hfbef",
   },
   {
     id: "bass-house",
@@ -74,7 +74,7 @@ export const packs: PackItem[] = [
     blurb: "Heavy FM/wobble basslines, festival drums, build risers.",
     previewUrl: "/audio/previews/bass-house.mp3",
     downloadUrl: null,
-    checkoutUrl: null,
+    checkoutUrl: "https://subgridtools.gumroad.com/l/vryqhz",
   },
   {
     id: "all-4-bundle",
@@ -87,7 +87,7 @@ export const packs: PackItem[] = [
     blurb: "Includes Tech House, Afro House, Latin House & Bass House Vol. 1.",
     previewUrl: null,
     downloadUrl: null,
-    checkoutUrl: null,
+    checkoutUrl: "https://subgridtools.gumroad.com/l/ypqrpq",
   },
 ];
 

@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     return Response.json({
       ok: true,
       status: "subscribed",
-      message: "You are on the list for the Dark Tech House Ableton 12 Rack & Template Pack and Pro early access.",
+      message: "You are on the list for the Tech House Ableton 12 Rack & Template Pack and Pro early access.",
     });
   } catch {
     return Response.json({ ok: false, error: "Could not save that signup. Try again." }, { status: 500 });
