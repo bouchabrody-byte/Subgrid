@@ -5,7 +5,7 @@ import type { AffiliateItem } from "@/data/affiliates";
 import { sendTracking } from "@/lib/beacon";
 
 function trackOpen(id: string) {
-  sendTracking("/api/track-click", { itemId: id });
+  sendTracking("/api/track-click", { target: `affiliate:${id}`, category: "affiliate" });
 }
 
 export function GearCard({

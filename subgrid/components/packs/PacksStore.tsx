@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useClub } from "@/components/club/ClubAudioProvider";
 import { packs, type PackItem } from "@/data/packs";
+import { packTarget } from "@/lib/analytics";
 import { sendTracking } from "@/lib/beacon";
 
 function formatTime(seconds: number): string {
@@ -170,9 +171,9 @@ function PackCard({
           href={pack.checkoutUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => sendTracking("/api/track-click", { itemId: pack.id })}
+          onClick={() => sendTracking("/api/track-click", { target: packTarget(pack.id), category: "pack" })}
           onAuxClick={(event) => {
-            if (event.button === 1) sendTracking("/api/track-click", { itemId: pack.id });
+            if (event.button === 1) sendTracking("/api/track-click", { target: packTarget(pack.id), category: "pack" });
           }}
         >
           {buyLabel}

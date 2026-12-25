@@ -20,9 +20,9 @@ export function GearSpotlight() {
           href={item.url}
           target="_blank"
           rel="noopener sponsored"
-          onClick={() => sendTracking("/api/track-click", { itemId: item.id })}
+          onClick={() => sendTracking("/api/track-click", { target: `affiliate:${item.id}`, category: "affiliate" })}
           onAuxClick={(event) => {
-            if (event.button === 1) sendTracking("/api/track-click", { itemId: item.id });
+            if (event.button === 1) sendTracking("/api/track-click", { target: `affiliate:${item.id}`, category: "affiliate" });
           }}
         >
           View at {item.maker} <span aria-hidden="true">↗</span>

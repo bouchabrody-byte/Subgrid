@@ -26,7 +26,7 @@ Local signups and clicks persist in `.pglite/`. Published hosting uses Postgres 
 
 ## Owner stats
 
-`GET /api/stats` returns the public waitlist signup count. It never returns email addresses, click totals, or visit totals.
+`GET /api/stats` returns aggregate signup, visit, and click counts. It never returns email addresses, IP addresses, or other personal identifiers.
 
 ## Scripts
 
