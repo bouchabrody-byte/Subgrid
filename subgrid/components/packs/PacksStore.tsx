@@ -1,9 +1,10 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useClub } from "@/components/club/ClubAudioProvider";
 import { packs, type PackItem } from "@/data/packs";
-import { packTarget } from "@/lib/analytics";
+import { packTarget, PRO_MEMBERSHIP_TARGET } from "@/lib/analytics";
 import { sendTracking } from "@/lib/beacon";
 
 function formatTime(seconds: number): string {
@@ -14,7 +15,7 @@ function formatTime(seconds: number): string {
   return `${mins}:${String(secs).padStart(2, "0")}`;
 }
 
-export function PacksStore() {
+export function PacksStore({ children }: { children?: ReactNode }) {
   const club = useClub();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
@@ -56,20 +57,20 @@ export function PacksStore() {
     }
   }, [club.isPlaying]);
 
-  async function togglePreview(pack: PackItem) {
+  async function togglePreview(id: string, previewUrl: string | null) {
     const audio = audioRef.current;
-    if (!audio || !pack.previewUrl) return;
-    if (playingId === pack.id) {
+    if (!audio || !previewUrl) return;
+    if (playingId === id) {
       audio.pause();
       setPlayingId(null);
       return;
     }
     if (club.isPlaying) club.pause();
     audio.pause();
-    audio.src = pack.previewUrl;
+    audio.src = previewUrl;
     try {
       await audio.play();
-      setPlayingId(pack.id);
+      setPlayingId(id);
     } catch {
       setPlayingId(null);
     }
@@ -85,6 +86,15 @@ export function PacksStore() {
   }
 
   return (
+    <>
+    <ProMembership
+      playingId={playingId}
+      progress={progress}
+      elapsed={elapsed}
+      duration={duration}
+      onTogglePreview={(id, previewUrl) => void togglePreview(id, previewUrl)}
+    />
+    {children}
     <div className="packs-grid">
       {packs.map((pack) => (
         <PackCard
@@ -95,7 +105,7 @@ export function PacksStore() {
           elapsed={playingId === pack.id ? elapsed : 0}
           duration={playingId === pack.id ? duration : 0}
           unlocked={unlocked}
-          onTogglePreview={() => void togglePreview(pack)}
+          onTogglePreview={() => void togglePreview(pack.id, pack.previewUrl)}
           onUnlock={() => {
             setUnlocked(true);
             if (pack.downloadUrl) triggerDownload(pack.downloadUrl);
@@ -103,6 +113,93 @@ export function PacksStore() {
         />
       ))}
     </div>
+    </>
+  );
+}
+
+const PRO_DROPS = [
+  {
+    id: "pro-01",
+    title: "Pro Drop 01 — Peak-Time Club Drums & Percussion",
+    meta: "98 files · 78 WAVs · 18 MIDIs · 128–134 BPM",
+    cover: "/pro/pro-01-cover.png",
+    previewUrl: "/pro/pro-01-preview.mp3",
+  },
+  {
+    id: "pro-02",
+    title: "Pro Drop 02 — Club Basslines, Leads & MIDI",
+    meta: "107 files · 66 WAVs · 24 MIDIs · 14 Serum Wavetables · 128–134 BPM",
+    cover: "/pro/pro-02-cover.png",
+    previewUrl: "/pro/pro-02-preview.mp3",
+  },
+] as const;
+
+function ProMembership({
+  playingId,
+  progress,
+  elapsed,
+  duration,
+  onTogglePreview,
+}: {
+  playingId: string | null;
+  progress: number;
+  elapsed: number;
+  duration: number;
+  onTogglePreview: (id: string, previewUrl: string) => void;
+}) {
+  return (
+    <section className="pro-feature" id="pro">
+      <p className="kicker">MEMBERSHIP · MONTH 1</p>
+      <h2>SUBGRID PRO — $7/MO</h2>
+      <p className="pro-feature__sub">
+        2 brand-new, member-exclusive club sample packs every month. Never recycled from standalone Vol. 1 packs.
+      </p>
+      <ul className="pro-feature__perks">
+        <li>2 exclusive monthly drops (205 files in Month 1)</li>
+        <li>144 24-bit WAV loops & one-shots</li>
+        <li>42 MIDI patterns</li>
+        <li>14 Serum 64×2048 morphing wavetables + 8 Serum patch recipes</li>
+        <li>Ableton Live 12 workflow tools</li>
+        <li>50% off standalone packs</li>
+      </ul>
+      <div className="pro-drops">
+        {PRO_DROPS.map((drop) => {
+          const playing = playingId === drop.id;
+          return (
+            <article className="pro-drop" key={drop.id}>
+              <Image src={drop.cover} alt={`${drop.title} cover`} width={1200} height={1200} />
+              <h3>{drop.title}</h3>
+              <p>{drop.meta}</p>
+              <div className="pack-preview">
+                <button
+                  type="button"
+                  className="pack-preview__play"
+                  onClick={() => onTogglePreview(drop.id, drop.previewUrl)}
+                  aria-pressed={playing}
+                >
+                  {playing ? "Pause preview" : "Play preview"}
+                </button>
+                <div className="pack-preview__bar" aria-hidden="true">
+                  <i style={{ width: `${Math.round((playing ? progress : 0) * 100)}%` }} />
+                </div>
+                <span className="pack-preview__time">
+                  {formatTime(playing ? elapsed : 0)} / {formatTime(playing ? duration : 0)}
+                </span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <a
+        className="btn-primary pro-feature__cta"
+        href="https://subgridtools.gumroad.com/l/pro"
+        target="_blank"
+        rel="noopener"
+        onClick={() => sendTracking("/api/track-click", { target: PRO_MEMBERSHIP_TARGET, category: "pack" })}
+      >
+        Join SUBGRID Pro — $7/mo
+      </a>
+    </section>
   );
 }
 

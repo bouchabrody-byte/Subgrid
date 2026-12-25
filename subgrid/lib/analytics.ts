@@ -12,6 +12,9 @@ export const PACK_TARGETS: Record<string, string> = {
   "all-4-bundle": "pack:bundle",
 };
 
+export const PRO_MEMBERSHIP_TARGET = "pro:membership";
+export const PRO_MEMBERSHIP_URL = "https://subgridtools.gumroad.com/l/pro";
+
 export type ClickCategory = "pack" | "affiliate";
 
 export function isTrackedPath(value: string): value is TrackedPath {
@@ -34,6 +37,11 @@ export function resolveClick(input: {
   const target = typeof input.target === "string" ? input.target.trim() : "";
   const category = input.category === "pack" || input.category === "affiliate" ? input.category : null;
   const itemId = typeof input.itemId === "string" ? input.itemId.trim() : "";
+
+  if (target === PRO_MEMBERSHIP_TARGET || itemId === PRO_MEMBERSHIP_TARGET) {
+    if (category && category !== "pack") return null;
+    return { category: "pack", target: PRO_MEMBERSHIP_TARGET, itemId: PRO_MEMBERSHIP_TARGET, url: PRO_MEMBERSHIP_URL };
+  }
 
   if (category === "pack" || target.startsWith("pack:")) {
     const packId = Object.entries(PACK_TARGETS).find(([, value]) => value === target)?.[0] ?? itemId;

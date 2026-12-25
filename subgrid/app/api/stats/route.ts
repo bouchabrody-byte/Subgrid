@@ -1,5 +1,5 @@
 import { affiliates } from "@/data/affiliates";
-import { PACK_TARGETS, TRACKED_PATHS } from "@/lib/analytics";
+import { PACK_TARGETS, PRO_MEMBERSHIP_TARGET, TRACKED_PATHS } from "@/lib/analytics";
 import { sql } from "@/lib/db";
 
 export const runtime = "nodejs";
@@ -12,6 +12,7 @@ function emptyPaths(): Record<string, number> {
 function emptyTargets(): Record<string, number> {
   const targets: Record<string, number> = {};
   for (const target of Object.values(PACK_TARGETS)) targets[target] = 0;
+  targets[PRO_MEMBERSHIP_TARGET] = 0;
   for (const item of affiliates) targets[`affiliate:${item.id}`] = 0;
   return targets;
 }
@@ -49,7 +50,10 @@ export async function GET() {
       );
       for (const row of clickRows) {
         const count = Number(row.count) || 0;
-        const category = row.category === "pack" || row.target?.startsWith("pack:") ? "pack" : "affiliate";
+        const category =
+          row.category === "pack" || row.target?.startsWith("pack:") || row.target?.startsWith("pro:")
+            ? "pack"
+            : "affiliate";
         const target =
           row.target ||
           (category === "pack" ? PACK_TARGETS[row.item_id] : `affiliate:${row.item_id}`) ||

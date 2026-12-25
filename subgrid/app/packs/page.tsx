@@ -8,12 +8,13 @@ export const metadata: Metadata = {
 export default function PacksPage() {
   return (
     <div className="packs-page wrap">
-      <header className="page-hero">
-        <p className="kicker">SAMPLE PACKS · CLUB READY</p>
-        <h1>Sample Packs</h1>
-        <p>Preview every pack in the browser. Unlock the free starter kit with email, then buy the paid volumes on Gumroad.</p>
-      </header>
-      <PacksStore />
+      <PacksStore>
+        <header className="page-hero">
+          <p className="kicker">SAMPLE PACKS · CLUB READY</p>
+          <h1>Sample Packs</h1>
+          <p>Preview every pack in the browser. Unlock the free starter kit with email, then buy the paid volumes on Gumroad.</p>
+        </header>
+      </PacksStore>
     </div>
   );
 }
