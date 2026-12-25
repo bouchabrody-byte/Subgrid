@@ -2,13 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { useClub } from "@/components/club/ClubAudioProvider";
+import { CLUB_DROP_SECONDS, CLUB_LOOP_SECONDS } from "@/lib/club-track";
 
 const BUILD_START = 0;
-const PRE_DROP_CUT = 6.493;
-const DROP_IMPACT = 7.164;
-const DROP_FLASH_END = 7.75;
-const LIFT_START = 21.493;
-const LOOP_SECONDS = 28.657;
+const DROP_IMPACT = CLUB_DROP_SECONDS;
+const PRE_DROP_CUT = DROP_IMPACT - 0.671;
+const DROP_FLASH_END = DROP_IMPACT + 0.586;
+const LIFT_START = 22.154;
+const LOOP_SECONDS = CLUB_LOOP_SECONDS;
 
 type ClubPhase = "idle" | "build" | "cut" | "impact" | "groove" | "lift";
 
@@ -28,8 +29,8 @@ function buildIntensity(time: number): number {
 }
 
 function pulseRate(time: number): number {
-  if (time < 2.2) return 2;
-  if (time < 4.4) return 4;
+  if (time < PRE_DROP_CUT * 0.34) return 2;
+  if (time < PRE_DROP_CUT * 0.68) return 4;
   return 8;
 }
 

@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import type { ClubAudioEngine } from "@/lib/club-audio-engine";
+import { CLUB_BPM_DEFAULT, CLUB_BPM_MAX, CLUB_BPM_MIN } from "@/lib/club-track";
 
 export type ClubStatus = "idle" | "starting" | "playing" | "stopping" | "unsupported" | "error";
 
@@ -46,7 +47,7 @@ type EngineModule = typeof import("@/lib/club-audio-engine");
 export function ClubAudioProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [status, setStatus] = useState<ClubStatus>("idle");
-  const [bpm, setBpmState] = useState(134);
+  const [bpm, setBpmState] = useState(CLUB_BPM_DEFAULT);
   const [lightsOn, setLightsOn] = useState(true);
   const [volume, setVolumeState] = useState(0.88);
   const volumeRef = useRef(0.88);
@@ -58,7 +59,7 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
   const engineRef = useRef<ClubAudioEngine | null>(null);
   const moduleRef = useRef<EngineModule | null>(null);
   const modulePromise = useRef<Promise<EngineModule> | null>(null);
-  const bpmRef = useRef(134);
+  const bpmRef = useRef(CLUB_BPM_DEFAULT);
   const statusRef = useRef<ClubStatus>("idle");
   statusRef.current = status;
 
@@ -169,7 +170,7 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
   }, [pause, play]);
 
   const setBpm = useCallback((next: number) => {
-    const clamped = Math.min(136, Math.max(120, Math.round(next)));
+    const clamped = Math.min(CLUB_BPM_MAX, Math.max(CLUB_BPM_MIN, Math.round(next)));
     bpmRef.current = clamped;
     setBpmState(clamped);
     engineRef.current?.setBpm(clamped);

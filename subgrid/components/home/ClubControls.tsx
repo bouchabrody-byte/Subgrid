@@ -70,7 +70,7 @@ export function ClubControls() {
       </button>
       <ClubVolume />
       <p className="sr-only" aria-live="polite">
-        {playing ? `Club groove playing at ${club.bpm} BPM` : "Club groove paused"}
+        {playing ? `MADNESS playing at ${club.bpm} BPM` : "MADNESS paused"}
       </p>
     </div>
   );

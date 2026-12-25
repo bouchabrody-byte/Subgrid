@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useClub } from "@/components/club/ClubAudioProvider";
+import { CLUB_TRACK_KEY, CLUB_TRACK_TITLE } from "@/lib/club-track";
 
 export function ClubVisualizer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -98,7 +99,9 @@ export function ClubVisualizer() {
   return (
     <div className="club-visualizer">
       <div className="club-visualizer__meta">
-        <span>SPECTRUM · D MINOR</span>
+        <span>
+          {CLUB_TRACK_TITLE} · {CLUB_TRACK_KEY}
+        </span>
         <span>{isPlaying ? "LIVE" : "ARMED"}</span>
       </div>
       <canvas ref={canvasRef} aria-hidden="true" />

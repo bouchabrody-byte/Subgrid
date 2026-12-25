@@ -1,13 +1,26 @@
+import {
+  CLUB_BPM_DEFAULT,
+  CLUB_BPM_MAX,
+  CLUB_BPM_MIN,
+  CLUB_LOOP_SECONDS,
+  CLUB_LOOP_URL,
+} from "@/lib/club-track";
 import { noteMs } from "@/lib/timing";
 
-export const CLUB_BPM_DEFAULT = 134;
-export const CLUB_BPM_MIN = 120;
-export const CLUB_BPM_MAX = 136;
+export {
+  CLUB_BPM_DEFAULT,
+  CLUB_BPM_MAX,
+  CLUB_BPM_MIN,
+  CLUB_DROP_SECONDS,
+  CLUB_LOOP_SECONDS,
+  CLUB_LOOP_URL,
+  CLUB_TRACK_KEY,
+  CLUB_TRACK_TITLE,
+} from "@/lib/club-track";
+
 export const CLUB_MASTER_LEVEL = 0.92;
 export const CLUB_VOLUME_DEFAULT = 0.88;
 export const CLUB_SWING = 0.56;
-export const CLUB_LOOP_URL = "/audio/homepage-club-loop.mp3?v=3";
-export const CLUB_LOOP_SECONDS = 28.657;
 export const CLUB_LOOP_FADE = 0.02;
 
 export type Vowel = "uh" | "ah" | "eh" | "ey" | "oh";
