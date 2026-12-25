@@ -49,9 +49,7 @@ export function SignupForm({
       setStatus("ok");
       setMessage(data.message || "You are on the list.");
       setEmail("");
-      if (data.status === "subscribed") {
-        onSubscribed?.();
-      }
+      onSubscribed?.();
     } catch {
       setStatus("error");
       setMessage("Network error. Try again.");

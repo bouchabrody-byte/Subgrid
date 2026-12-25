@@ -43,7 +43,14 @@ export function Waitlist() {
         <SignupForm
           variant="waitlist"
           idPrefix="waitlist"
-          onSubscribed={() => setSignups((current) => (current == null ? current : current + 1))}
+          onSubscribed={() => {
+            fetch("/api/stats")
+              .then((response) => response.json())
+              .then((data: { signups?: number }) => {
+                if (typeof data.signups === "number") setSignups(data.signups);
+              })
+              .catch(() => undefined);
+          }}
         />
       </div>
     </section>
