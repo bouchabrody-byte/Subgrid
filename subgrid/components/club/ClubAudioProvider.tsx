@@ -201,7 +201,7 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
     const current = statusRef.current;
     if (!engine || (current !== "playing" && current !== "starting")) return;
     setStatus("stopping");
-    void engine.fadeOutAndStop(180).finally(() => {
+    void engine.fadeOutAndStop(20).finally(() => {
       setStatus("idle");
       setBeat(-1);
       setStep(-1);

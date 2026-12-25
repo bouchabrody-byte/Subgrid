@@ -8,7 +8,8 @@ import { HeaderAudioControl } from "@/components/HeaderAudioControl";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/tools", label: "Tools" },
-  { href: "/gear", label: "Plugins & Gear" },
+  { href: "/packs", label: "Packs" },
+  { href: "/gear", label: "Gear" },
 ] as const;
 
 export function SiteHeader() {
@@ -80,7 +81,7 @@ export function SiteHeader() {
         </nav>
         <div className="site-header__actions">
           <HeaderAudioControl />
-          <Link className="btn-primary header-cta" href="/tools#waitlist">
+          <Link className="btn-primary header-cta" href="/packs">
             Free Pack
           </Link>
           <button
@@ -112,8 +113,8 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <Link className="mobile-nav__secondary" href="/tools#waitlist" onClick={() => setOpen(false)}>
-            Free Pack & Pro waitlist
+          <Link className="mobile-nav__secondary" href="/packs" onClick={() => setOpen(false)}>
+            Free Pack
           </Link>
         </div>
       ) : null}

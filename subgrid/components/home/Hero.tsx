@@ -7,7 +7,7 @@ export function Hero() {
     <section className="home-hero">
       <div className="home-hero__copy">
         <p className="kicker">Ableton Live 12 · Tech House</p>
-        <h1>Built for Tech House.</h1>
+        <h1>Built for the Club.</h1>
         <p className="home-hero__sub">
           BPM timing calculator, kick and sub tuning map, Ableton Live 12 arrangement locators,
           mixdown checklist, and curated studio plugins—all in one place.

@@ -6,6 +6,9 @@ export const CLUB_BPM_MAX = 136;
 export const CLUB_MASTER_LEVEL = 0.92;
 export const CLUB_VOLUME_DEFAULT = 0.88;
 export const CLUB_SWING = 0.56;
+export const CLUB_LOOP_URL = "/audio/homepage-club-loop.mp3";
+export const CLUB_LOOP_SECONDS = 30;
+export const CLUB_LOOP_FADE = 0.02;
 
 export type Vowel = "uh" | "ah" | "eh" | "ey" | "oh";
 export type VocalChop = {
@@ -169,6 +172,13 @@ function makeRoomIR(ctx: AudioContext, seconds = 0.48, decay = 4.8): AudioBuffer
   return ir;
 }
 
+function decodeAudioData(ctx: AudioContext, data: ArrayBuffer): Promise<AudioBuffer> {
+  return new Promise((resolve, reject) => {
+    const result = ctx.decodeAudioData(data, resolve, reject);
+    if (result && typeof result.then === "function") void result.then(resolve, reject);
+  });
+}
+
 function assertVocalSpacing(): void {
   const sorted = [...VOCAL_PATTERN].sort((a, b) => a.step - b.step);
   for (let i = 0; i < sorted.length - 1; i += 1) {
@@ -199,6 +209,12 @@ export class ClubAudioEngine {
   private subLP: BiquadFilterNode | null = null;
   private midDrive: WaveShaperNode | null = null;
   private volumeGain: GainNode | null = null;
+  private sampleFade: GainNode | null = null;
+  private sampleGain: GainNode | null = null;
+  private loopBuffer: AudioBuffer | null = null;
+  private loopLoad: Promise<AudioBuffer | null> | null = null;
+  private loopSource: AudioBufferSourceNode | null = null;
+  private usingSample = false;
   private vocalBp: BiquadFilterNode[] = [];
   private vocalGains: GainNode[] = [];
   private vocalGate: GainNode | null = null;
@@ -234,48 +250,75 @@ export class ClubAudioEngine {
     if (!isWebAudioSupported()) return;
     if (!this.ctx) this.build();
     if (this.ctx && this.ctx.state === "suspended") void this.ctx.resume();
+    void this.loadLoop();
   }
 
   async play(): Promise<void> {
     this.unlock();
     if (!this.ctx || !this.master) throw new Error("Audio unavailable");
     if (this.ctx.state === "suspended") await this.ctx.resume();
+    const buffer = await this.loadLoop();
     const now = this.ctx.currentTime;
-    this.master.gain.cancelScheduledValues(now);
-    this.master.gain.setValueAtTime(0.0001, now);
-    this.master.gain.linearRampToValueAtTime(CLUB_MASTER_LEVEL, now + 0.06);
+    this.stopLoopSource(now);
     this.playing = true;
     this.step = 0;
     this.bar = 0;
-    this.nextStepTime = now + 0.08;
+    this.nextStepTime = now + 0.02;
+    if (buffer && this.sampleFade && this.sampleGain) {
+      this.usingSample = true;
+      this.master.gain.cancelScheduledValues(now);
+      this.master.gain.setValueAtTime(0.0001, now);
+      this.sampleGain.gain.setValueAtTime(this.volume, now);
+      this.sampleFade.gain.cancelScheduledValues(now);
+      this.sampleFade.gain.setValueAtTime(0.0001, now);
+      this.sampleFade.gain.linearRampToValueAtTime(1, now + CLUB_LOOP_FADE);
+      this.startLoop(buffer, now);
+    } else {
+      this.usingSample = false;
+      this.master.gain.cancelScheduledValues(now);
+      this.master.gain.setValueAtTime(0.0001, now);
+      this.master.gain.linearRampToValueAtTime(CLUB_MASTER_LEVEL, now + CLUB_LOOP_FADE);
+    }
     this.startScheduler();
     this.onStateChange?.("playing");
   }
 
   async pause(): Promise<void> {
-    await this.fadeOutAndStop(60);
+    await this.fadeOutAndStop(20);
   }
 
-  async fadeOutAndStop(ms = 180): Promise<void> {
+  async fadeOutAndStop(ms = 20): Promise<void> {
     if (!this.ctx || !this.master) {
       this.playing = false;
       this.onStateChange?.("stopped");
       return;
     }
     const now = this.ctx.currentTime;
-    const fade = Math.max(0.03, ms / 1000);
-    this.master.gain.cancelScheduledValues(now);
-    this.master.gain.setValueAtTime(this.master.gain.value, now);
-    this.master.gain.linearRampToValueAtTime(0.0001, now + fade);
+    const fade = Math.max(CLUB_LOOP_FADE, ms / 1000);
+    if (this.usingSample && this.sampleFade) {
+      this.sampleFade.gain.cancelScheduledValues(now);
+      this.sampleFade.gain.setValueAtTime(this.sampleFade.gain.value, now);
+      this.sampleFade.gain.linearRampToValueAtTime(0.0001, now + fade);
+    } else {
+      this.master.gain.cancelScheduledValues(now);
+      this.master.gain.setValueAtTime(this.master.gain.value, now);
+      this.master.gain.linearRampToValueAtTime(0.0001, now + fade);
+    }
     this.playing = false;
     this.stopScheduler();
-    window.setTimeout(() => this.stopVoices(this.ctx?.currentTime ?? 0), ms + 20);
+    window.setTimeout(() => {
+      this.stopLoopSource(this.ctx?.currentTime ?? 0);
+      this.stopVoices(this.ctx?.currentTime ?? 0);
+    }, fade * 1000 + 20);
     this.step = 0;
     this.onStateChange?.("stopped");
   }
 
   setBpm(bpm: number): void {
     this.bpm = clampBpm(bpm);
+    if (this.ctx && this.loopSource) {
+      this.loopSource.playbackRate.setTargetAtTime(this.bpm / CLUB_BPM_DEFAULT, this.ctx.currentTime, 0.04);
+    }
     if (this.ctx && this.delay) {
       const seconds = noteMs(this.bpm, 8, "dotted") / 1000;
       this.delay.delayTime.setTargetAtTime(seconds, this.ctx.currentTime, 0.05);
@@ -285,7 +328,9 @@ export class ClubAudioEngine {
 
   setVolume(v: number): void {
     this.volume = Math.min(1, Math.max(0, Number.isFinite(v) ? v : CLUB_VOLUME_DEFAULT));
-    if (this.ctx && this.volumeGain) this.volumeGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
+    if (!this.ctx) return;
+    if (this.volumeGain) this.volumeGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
+    if (this.sampleGain) this.sampleGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
   }
 
   getVolume(): number {
@@ -354,6 +399,7 @@ export class ClubAudioEngine {
   async dispose(): Promise<void> {
     this.playing = false;
     this.stopScheduler();
+    this.stopLoopSource(this.ctx?.currentTime ?? 0);
     this.stopVoices(this.ctx?.currentTime ?? 0);
     for (const lfo of this.lfos) {
       try {
@@ -463,6 +509,63 @@ export class ClubAudioEngine {
     this.midDrive = midDrive;
     this.volumeGain = volumeGain;
     this.freq = new Uint8Array(analyser.frequencyBinCount);
+
+    const sampleFade = ctx.createGain();
+    sampleFade.gain.value = 0.0001;
+    const sampleGain = ctx.createGain();
+    sampleGain.gain.value = this.volume;
+    sampleFade.connect(sampleGain);
+    sampleGain.connect(analyser);
+    this.sampleFade = sampleFade;
+    this.sampleGain = sampleGain;
+  }
+
+  private async loadLoop(): Promise<AudioBuffer | null> {
+    if (this.loopBuffer) return this.loopBuffer;
+    if (!this.ctx) return null;
+    if (!this.loopLoad) {
+      const ctx = this.ctx;
+      this.loopLoad = fetch(CLUB_LOOP_URL)
+        .then((response) => {
+          if (!response.ok) throw new Error("Club loop unavailable");
+          return response.arrayBuffer();
+        })
+        .then((data) => decodeAudioData(ctx, data.slice(0)))
+        .then((buffer) => {
+          this.loopBuffer = buffer;
+          return buffer;
+        })
+        .catch(() => null);
+    }
+    return this.loopLoad;
+  }
+
+  private startLoop(buffer: AudioBuffer, time: number): void {
+    if (!this.ctx || !this.sampleFade) return;
+    const source = this.ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.loopStart = 0;
+    source.loopEnd = Math.min(buffer.duration, CLUB_LOOP_SECONDS);
+    source.playbackRate.value = this.bpm / CLUB_BPM_DEFAULT;
+    source.connect(this.sampleFade);
+    source.start(time);
+    this.loopSource = source;
+  }
+
+  private stopLoopSource(when: number): void {
+    if (!this.loopSource) return;
+    try {
+      this.loopSource.stop(when);
+    } catch {
+      /* already stopped */
+    }
+    try {
+      this.loopSource.disconnect();
+    } catch {
+      /* already disconnected */
+    }
+    this.loopSource = null;
   }
 
   private buildVocals(ctx: AudioContext, voiceBus: GainNode): void {
@@ -587,7 +690,7 @@ export class ClubAudioEngine {
     if (this.nextStepTime < now - 0.2) this.nextStepTime = now + 0.05;
     while (this.nextStepTime < now + 0.1) {
       this.scheduleStep(this.step, this.nextStepTime);
-      this.nextStepTime += this.getSwungStepDuration(this.step);
+      this.nextStepTime += this.usingSample ? this.getStepDuration() : this.getSwungStepDuration(this.step);
       this.step += 1;
       if (this.step >= 16) {
         this.step = 0;
@@ -600,21 +703,23 @@ export class ClubAudioEngine {
     const isKick = KICK[step] === 1;
     const barInCycle = this.bar % 4;
     const cycleStep = barInCycle * 16 + step;
-    if (isKick) this.playKick(time);
-    for (const hit of BASS_HITS) if (hit.step === cycleStep) this.playBass(hit, time, step);
-    this.playShaker(time, SHAKER_VEL[step] ?? 0.08);
-    if (OPEN_HAT[step]) this.playOpenHat(time);
-    if (CLAP[step]) {
-      this.playClap(time);
-      this.playSnare(time, 0.28);
+    if (!this.usingSample) {
+      if (isKick) this.playKick(time);
+      for (const hit of BASS_HITS) if (hit.step === cycleStep) this.playBass(hit, time, step);
+      this.playShaker(time, SHAKER_VEL[step] ?? 0.08);
+      if (OPEN_HAT[step]) this.playOpenHat(time);
+      if (CLAP[step]) {
+        this.playClap(time);
+        this.playSnare(time, 0.28);
+      }
+      for (const stab of STAB_STEPS) if (stab.step === cycleStep) this.playStab(time, stab.chord);
+      if (cycleStep >= 56) {
+        const rollVel = 0.16 + ((cycleStep - 56) / 7) * 0.28;
+        this.playSnare(time, rollVel);
+        if (cycleStep === 56) this.playRiser(time);
+      }
+      for (const chop of VOCAL_PATTERN) if (chop.step === cycleStep) this.playVocalChop(chop, time);
     }
-    for (const stab of STAB_STEPS) if (stab.step === cycleStep) this.playStab(time, stab.chord);
-    if (cycleStep >= 56) {
-      const rollVel = 0.16 + ((cycleStep - 56) / 7) * 0.28;
-      this.playSnare(time, rollVel);
-      if (cycleStep === 56) this.playRiser(time);
-    }
-    for (const chop of VOCAL_PATTERN) if (chop.step === cycleStep) this.playVocalChop(chop, time);
     this.beatQueue.push({
       step,
       beat: Math.floor(step / 4),

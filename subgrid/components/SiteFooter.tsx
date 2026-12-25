@@ -17,8 +17,9 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <Link href="/">Home</Link>
           <Link href="/tools">Tools</Link>
+          <Link href="/packs">Packs</Link>
           <Link href="/gear">Plugins & Gear</Link>
-          <Link href="/tools#waitlist">Free Pack & Pro</Link>
+          <Link href="/packs">Free Pack</Link>
           <Link href="/tools#bpm">BPM Timing</Link>
           <Link href="/tools#tuning">Kick/Sub Hz</Link>
           <Link href="/tools#arrangement">Arrangement</Link>
