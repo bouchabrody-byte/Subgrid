@@ -6,6 +6,7 @@ import { Arrangement } from "@/components/Arrangement";
 import { Checklist } from "@/components/Checklist";
 import { KeyMap } from "@/components/KeyMap";
 import { TimingPanel } from "@/components/TimingPanel";
+import { Waitlist } from "@/components/Waitlist";
 import { BPM_MAX, BPM_MIN, BPM_PRESETS, clampBpm, BPM_DEFAULT } from "@/lib/timing";
 
 const PILLS = [
@@ -108,11 +109,13 @@ export function ToolsWorkspace() {
           <span>Dial in your rack</span>
           <strong>Browse Plugins & Gear →</strong>
         </Link>
-        <Link className="panel" href="/#waitlist">
+        <Link className="panel" href="#waitlist">
           <span>Get the free Tech House Ableton 12 rack & template pack</span>
           <strong>Join the waitlist →</strong>
         </Link>
       </div>
+
+      <Waitlist />
     </div>
   );
 }

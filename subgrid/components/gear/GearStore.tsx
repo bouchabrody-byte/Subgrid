@@ -88,7 +88,7 @@ export function GearStore() {
       )}
       <div className="coming-wall">
         <p>More sample packs, Ableton racks and studio hardware coming soon.</p>
-        <Link href="/#waitlist">Get notified →</Link>
+        <Link href="/tools#waitlist">Get notified →</Link>
       </div>
     </div>
   );

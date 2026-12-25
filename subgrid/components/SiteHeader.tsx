@@ -80,7 +80,7 @@ export function SiteHeader() {
         </nav>
         <div className="site-header__actions">
           <HeaderAudioControl />
-          <Link className="btn-primary header-cta" href="/#waitlist">
+          <Link className="btn-primary header-cta" href="/tools#waitlist">
             Free Pack
           </Link>
           <button
@@ -112,7 +112,7 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <Link className="mobile-nav__secondary" href="/#waitlist" onClick={() => setOpen(false)}>
+          <Link className="mobile-nav__secondary" href="/tools#waitlist" onClick={() => setOpen(false)}>
             Free Pack & Pro waitlist
           </Link>
         </div>

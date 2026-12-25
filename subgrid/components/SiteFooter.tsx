@@ -1,6 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <footer className="site-footer">
       <div className="wrap site-footer__grid">
@@ -12,7 +18,7 @@ export function SiteFooter() {
           <Link href="/">Home</Link>
           <Link href="/tools">Tools</Link>
           <Link href="/gear">Plugins & Gear</Link>
-          <Link href="/#waitlist">Free Pack & Pro</Link>
+          <Link href="/tools#waitlist">Free Pack & Pro</Link>
           <Link href="/tools#bpm">BPM Timing</Link>
           <Link href="/tools#tuning">Kick/Sub Hz</Link>
           <Link href="/tools#arrangement">Arrangement</Link>

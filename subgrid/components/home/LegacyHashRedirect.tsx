@@ -9,7 +9,8 @@ const MAP: Record<string, string> = {
   "#arrangement": "/tools#arrangement",
   "#checklist": "/tools#mixdown",
   "#gear": "/gear",
-  "#hero-signup": "/#waitlist",
+  "#hero-signup": "/tools#waitlist",
+  "#waitlist": "/tools#waitlist",
 };
 
 export function LegacyHashRedirect() {

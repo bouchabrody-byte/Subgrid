@@ -13,12 +13,12 @@ const LABELS = ["DJ INTRO", "GROOVE", "DROP 1", "BREAK", "BUILD", "DROP 2", "OUT
 export function SignalConsole() {
   const club = useClub();
   const bpm = club.bpm;
-  const key = readKey("G", 1);
+  const key = readKey("D#", 1);
   const preset = PRESETS[0]!;
   const bars = preset.sections.reduce((sum, section) => sum + section.bars, 0);
 
   return (
-    <div className="signal-console">
+    <div className="signal-console signal-console--stage">
       <div className="signal-console__head">
         <span>SG-01 · SESSION</span>
         <span className={club.isPlaying ? "is-live" : ""}>
@@ -57,7 +57,7 @@ export function SignalConsole() {
       </div>
       <div className="signal-console__cells">
         <div>
-          <span>SUB · G1</span>
+          <span>SUB · Eb1</span>
           <b>{key.fundamental.toFixed(3)} Hz</b>
         </div>
         <div>
