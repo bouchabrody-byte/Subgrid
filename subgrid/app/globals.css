@@ -21,7 +21,10 @@
   --on-lime: #0a0a0b;
   --kick-pulse: 0;
   --beat-energy: 0.25;
-  --club-bpm: 128;
+  --club-bpm: 134;
+  --club-intensity: 0.55;
+  --club-strobe: 0;
+  --club-converge: 0;
   --club-beam-lime: rgba(212, 255, 74, 0.55);
   --club-beam-amber: rgba(255, 176, 32, 0.45);
   --club-scrim: rgba(7, 7, 8, 0.88);
@@ -1246,7 +1249,7 @@ tr.is-focus td { background: var(--bg-2); }
 .club-rig[data-playing="false"] .beam--c1 { animation: beam-sway-c 14s ease-in-out infinite alternate; }
 .club-rig[data-playing="true"] .beam {
   opacity: calc(0.36 + 0.16 * var(--beat-energy) + 0.26 * var(--kick-pulse));
-  animation-duration: calc(32 * 60s / var(--club-bpm, 128));
+  animation-duration: calc(32 * 60s / var(--club-bpm, 134));
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-direction: alternate;
@@ -1300,6 +1303,38 @@ tr.is-focus td { background: var(--bg-2); }
 
 .club-rig__haze { background: linear-gradient(to bottom, transparent, rgba(243, 241, 234, 0.025), transparent); }
 
+.club-rig__strobe {
+  background: rgba(243, 241, 234, 0.92);
+  opacity: var(--club-strobe);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.club-rig[data-playing="true"] .club-rig__wash,
+.club-rig[data-playing="true"] .club-rig__ceiling,
+.club-rig[data-playing="true"] .club-rig__floor,
+.club-rig[data-playing="true"] .beam,
+.club-rig[data-playing="true"] .laser {
+  opacity: calc(var(--club-intensity) * (0.55 + 0.45 * var(--beat-energy)));
+}
+.club-rig[data-playing="true"][data-club-phase="build"] .beam { animation: none; }
+.club-rig[data-playing="true"][data-club-phase="build"] .beam--l1,
+.club-rig[data-playing="true"][data-club-phase="build"] .beam--l2 { transform: rotate(calc(-28deg + 18deg * var(--club-converge))) translateY(calc(-4vh * var(--club-converge))); }
+.club-rig[data-playing="true"][data-club-phase="build"] .beam--r1,
+.club-rig[data-playing="true"][data-club-phase="build"] .beam--r2 { transform: rotate(calc(28deg - 18deg * var(--club-converge))) translateY(calc(-4vh * var(--club-converge))); }
+.club-rig[data-playing="true"][data-club-phase="build"] .beam--c1 { transform: translateY(calc(-6vh * var(--club-converge))); }
+.club-rig[data-playing="true"][data-club-phase="cut"] .club-rig__wash,
+.club-rig[data-playing="true"][data-club-phase="cut"] .club-rig__ceiling,
+.club-rig[data-playing="true"][data-club-phase="cut"] .club-rig__floor,
+.club-rig[data-playing="true"][data-club-phase="cut"] .beam,
+.club-rig[data-playing="true"][data-club-phase="cut"] .laser { opacity: 0.08; }
+.club-rig[data-playing="true"][data-club-phase="impact"] .beam,
+.club-rig[data-playing="true"][data-club-phase="impact"] .laser,
+.club-rig[data-playing="true"][data-club-phase="impact"] .club-rig__floor { opacity: 1; }
+.club-rig[data-playing="true"][data-club-phase="lift"] .beam {
+  animation-duration: calc(16 * 60s / var(--club-bpm, 134));
+  filter: hue-rotate(calc(var(--club-phase-hue) * 1deg)) blur(14px);
+}
+.club-rig[data-playing="true"][data-club-phase="lift"] .laser { animation-duration: 4.5s; }
 .club-rig__scrim {
   background: linear-gradient(to bottom, rgba(7, 7, 8, 0) 0%, rgba(7, 7, 8, 0) 55%, rgba(7, 7, 8, 0.55) 100%);
 }
@@ -1339,6 +1374,7 @@ tr.is-focus td { background: var(--bg-2); }
   .club-rig .laser { opacity: 0.5 !important; }
   .club-rig .club-rig__floor { opacity: 0.45 !important; transform: translateX(-50%); }
   .club-rig .club-rig__ceiling { opacity: 0.6 !important; }
+  .club-rig__strobe { opacity: 0 !important; }
 }
 
 .club-volume {

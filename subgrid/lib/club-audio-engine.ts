@@ -1,13 +1,13 @@
 import { noteMs } from "@/lib/timing";
 
-export const CLUB_BPM_DEFAULT = 128;
+export const CLUB_BPM_DEFAULT = 134;
 export const CLUB_BPM_MIN = 120;
 export const CLUB_BPM_MAX = 136;
 export const CLUB_MASTER_LEVEL = 0.92;
 export const CLUB_VOLUME_DEFAULT = 0.88;
 export const CLUB_SWING = 0.56;
-export const CLUB_LOOP_URL = "/audio/homepage-club-loop.mp3";
-export const CLUB_LOOP_SECONDS = 30;
+export const CLUB_LOOP_URL = "/audio/homepage-club-loop.mp3?v=3";
+export const CLUB_LOOP_SECONDS = 28.657;
 export const CLUB_LOOP_FADE = 0.02;
 
 export type Vowel = "uh" | "ah" | "eh" | "ey" | "oh";
@@ -214,6 +214,8 @@ export class ClubAudioEngine {
   private loopBuffer: AudioBuffer | null = null;
   private loopLoad: Promise<AudioBuffer | null> | null = null;
   private loopSource: AudioBufferSourceNode | null = null;
+  private loopStartedAt = 0;
+  private loopOffset = 0;
   private usingSample = false;
   private vocalBp: BiquadFilterNode[] = [];
   private vocalGains: GainNode[] = [];
@@ -317,6 +319,8 @@ export class ClubAudioEngine {
   setBpm(bpm: number): void {
     this.bpm = clampBpm(bpm);
     if (this.ctx && this.loopSource) {
+      this.loopOffset = this.getLoopTime();
+      this.loopStartedAt = this.ctx.currentTime;
       this.loopSource.playbackRate.setTargetAtTime(this.bpm / CLUB_BPM_DEFAULT, this.ctx.currentTime, 0.04);
     }
     if (this.ctx && this.delay) {
@@ -339,6 +343,14 @@ export class ClubAudioEngine {
 
   getBpm(): number {
     return this.bpm;
+  }
+
+  getLoopTime(): number {
+    if (!this.playing || !this.usingSample || !this.ctx) return -1;
+    const rate = this.loopSource?.playbackRate.value ?? this.bpm / CLUB_BPM_DEFAULT;
+    const elapsed = this.loopOffset + (this.ctx.currentTime - this.loopStartedAt) * rate;
+    const wrapped = elapsed % CLUB_LOOP_SECONDS;
+    return wrapped < 0 ? wrapped + CLUB_LOOP_SECONDS : wrapped;
   }
 
   getStepDuration(): number {
@@ -551,6 +563,8 @@ export class ClubAudioEngine {
     source.connect(this.sampleFade);
     source.start(time);
     this.loopSource = source;
+    this.loopStartedAt = time;
+    this.loopOffset = 0;
   }
 
   private stopLoopSource(when: number): void {

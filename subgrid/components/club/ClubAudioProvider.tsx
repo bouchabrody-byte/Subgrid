@@ -46,7 +46,7 @@ type EngineModule = typeof import("@/lib/club-audio-engine");
 export function ClubAudioProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [status, setStatus] = useState<ClubStatus>("idle");
-  const [bpm, setBpmState] = useState(128);
+  const [bpm, setBpmState] = useState(134);
   const [lightsOn, setLightsOn] = useState(true);
   const [volume, setVolumeState] = useState(0.88);
   const volumeRef = useRef(0.88);
@@ -58,7 +58,7 @@ export function ClubAudioProvider({ children }: { children: ReactNode }) {
   const engineRef = useRef<ClubAudioEngine | null>(null);
   const moduleRef = useRef<EngineModule | null>(null);
   const modulePromise = useRef<Promise<EngineModule> | null>(null);
-  const bpmRef = useRef(128);
+  const bpmRef = useRef(134);
   const statusRef = useRef<ClubStatus>("idle");
   statusRef.current = status;
 

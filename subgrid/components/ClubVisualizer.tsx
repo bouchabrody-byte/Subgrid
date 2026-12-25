@@ -98,7 +98,7 @@ export function ClubVisualizer() {
   return (
     <div className="club-visualizer">
       <div className="club-visualizer__meta">
-        <span>SPECTRUM · Eb MINOR</span>
+        <span>SPECTRUM · D MINOR</span>
         <span>{isPlaying ? "LIVE" : "ARMED"}</span>
       </div>
       <canvas ref={canvasRef} aria-hidden="true" />

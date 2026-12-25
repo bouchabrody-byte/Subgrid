@@ -7,13 +7,13 @@ import { PRESETS } from "@/lib/arrangement";
 import { readKey } from "@/lib/keys";
 import { barSeconds, barsToSeconds, formatClock, formatMs, noteMs } from "@/lib/timing";
 
-const CLUB_CHIPS = [120, 124, 128, 132, 136] as const;
+const CLUB_CHIPS = [120, 126, 130, 134, 136] as const;
 const LABELS = ["DJ INTRO", "GROOVE", "DROP 1", "BREAK", "BUILD", "DROP 2", "OUTRO"];
 
 export function SignalConsole() {
   const club = useClub();
   const bpm = club.bpm;
-  const key = readKey("D#", 1);
+  const key = readKey("D", 1);
   const preset = PRESETS[0]!;
   const bars = preset.sections.reduce((sum, section) => sum + section.bars, 0);
 
@@ -57,7 +57,7 @@ export function SignalConsole() {
       </div>
       <div className="signal-console__cells">
         <div>
-          <span>SUB · Eb1</span>
+          <span>SUB · D1</span>
           <b>{key.fundamental.toFixed(3)} Hz</b>
         </div>
         <div>

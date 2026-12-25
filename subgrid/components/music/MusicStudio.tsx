@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const PREVIEW_SRC = "/audio/homepage-club-loop.mp3";
+const PREVIEW_SRC = "/audio/homepage-club-loop.mp3?v=3";
 const BOOKING_EMAIL = "subgridhq@gmail.com";
 
 function formatTime(seconds: number): string {
@@ -121,7 +121,7 @@ export function MusicStudio() {
           <article className="music-card music-card--preview">
             <p className="kicker">STUDIO PREVIEW</p>
             <h3>SUBGRID Club ID — Studio Preview</h3>
-            <p>Play the current 128 BPM club loop from the studio while the debut single is in production.</p>
+            <p>Play the current 134 BPM club loop from the studio while the debut single is in production.</p>
             <div className="pack-preview">
               <button type="button" className="pack-preview__play" onClick={() => void togglePreview()} aria-pressed={playing}>
                 {playing ? "Pause preview" : "Play preview"}
