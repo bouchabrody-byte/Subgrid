@@ -99,7 +99,7 @@ export function TimingPanel({ bpm }: { bpm: number }) {
           ))}
         </div>
 
-        <div className="panel">
+        <div className="panel live-copy-panel">
           <div className="section-head" style={{ marginBottom: 12 }}>
             <div>
               <h2 style={{ fontSize: 20 }}>Ableton Live 12 quick-copy</h2>

@@ -208,15 +208,15 @@ export function PacksStore() {
                 <div className="pro-drop__body">
                   <h3>{drop.title}</h3>
                   <p>{drop.meta}</p>
-                  <AudioPreviewBar
-                    id={drop.id}
-                    label={drop.title}
-                    accent="amber"
-                    {...state}
-                    onToggle={() => void togglePreview(drop.id, drop.previewUrl)}
-                    onSeek={(ratio) => void seekPreview(drop.id, drop.previewUrl, ratio)}
-                  />
                 </div>
+                <AudioPreviewBar
+                  id={drop.id}
+                  label={drop.title}
+                  accent="amber"
+                  {...state}
+                  onToggle={() => void togglePreview(drop.id, drop.previewUrl)}
+                  onSeek={(ratio) => void seekPreview(drop.id, drop.previewUrl, ratio)}
+                />
               </article>
             );
           })}
