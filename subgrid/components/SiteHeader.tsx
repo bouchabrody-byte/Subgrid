@@ -7,6 +7,7 @@ import { HeaderAudioControl } from "@/components/HeaderAudioControl";
 
 const LINKS = [
   { href: "/", label: "Home" },
+  { href: "/music", label: "Music" },
   { href: "/tools", label: "Tools" },
   { href: "/packs", label: "Packs" },
   { href: "/gear", label: "Gear" },

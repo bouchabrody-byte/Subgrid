@@ -10,6 +10,9 @@ export default function NotFound() {
         <Link className="btn-primary" href="/">
           Home
         </Link>
+        <Link className="btn-secondary" href="/music">
+          Music
+        </Link>
         <Link className="btn-secondary" href="/tools">
           Tools
         </Link>
