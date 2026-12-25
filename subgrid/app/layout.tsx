@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { ClubAudioProvider } from "@/components/club/ClubAudioProvider";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { VisitTracker } from "@/components/VisitTracker";
 import "./globals.css";
 
 const plexSans = localFont({
@@ -39,7 +43,7 @@ export default function RootLayout({
         <meta property="og:title" content="SUBGRID" />
         <meta
           property="og:description"
-          content="Dark tech house toolkit for BPM timing, kick and sub tuning, Ableton Live 12 arrangement, and club-ready mixdown."
+          content="Tech House toolkit for BPM timing, kick and sub tuning, Ableton Live 12 arrangement, and club-ready mixdown."
         />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
@@ -49,7 +53,14 @@ export default function RootLayout({
         <meta name="twitter:title" content="SUBGRID" />
         <meta name="twitter:image" content="/og.jpg" />
       </head>
-      <body className={`${plexSans.variable} ${plexMono.variable} antialiased`}>{children}</body>
+      <body className={`${plexSans.variable} ${plexMono.variable} antialiased`}>
+        <VisitTracker />
+        <ClubAudioProvider>
+          <SiteHeader />
+          <div className="shell">{children}</div>
+          <SiteFooter />
+        </ClubAudioProvider>
+      </body>
     </html>
   );
 }

@@ -32,34 +32,33 @@ export function Arrangement({ bpm }: { bpm: number }) {
     <section className="section" id="arrangement">
       <div className="section-head">
         <div>
+          <p className="kicker">T-03</p>
           <h2>Tech house arrangement blueprint</h2>
           <p>
             Bar-by-bar timeline synced to {bpm} BPM. Switch presets, inspect each section, and
             copy an Ableton Live 12 locator sheet.
           </p>
         </div>
-        <div className="chip-row">
+        <div className="chip-row arrangement-actions">
+          {PRESETS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`chip ${item.id === preset.id ? "active" : ""}`}
+              aria-pressed={item.id === preset.id}
+              onClick={() => choosePreset(item.id)}
+            >
+              {item.name}
+            </button>
+          ))}
           <CopyButton value={textSheet} label="Copy locator sheet" />
           <CopyButton value={csvSheet} label="Copy CSV" />
         </div>
       </div>
-
-      <div className="preset-tabs">
-        {PRESETS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`chip ${item.id === preset.id ? "active" : ""}`}
-            aria-pressed={item.id === preset.id}
-            onClick={() => choosePreset(item.id)}
-          >
-            {item.name}
-          </button>
-        ))}
-      </div>
       <p className="note" style={{ marginBottom: 12 }}>
-        {preset.summary} Length {formatClock(barsToSeconds(bpm, bars))} · {bars} bars.
+        {preset.summary} Length {bars} bars · {formatClock(barsToSeconds(bpm, bars))}.
       </p>
+      <p className="swipe-hint">Swipe timeline →</p>
 
       <div className="panel">
         <div className="timeline">

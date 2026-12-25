@@ -23,12 +23,12 @@ export function Waitlist() {
         <div>
           <p className="kicker">Free pack + Pro waitlist</p>
           <h2 style={{ margin: "0 0 10px", fontSize: 32, letterSpacing: "-0.03em" }}>
-            Dark Tech House Ableton 12 Rack & Template Pack
+            Free Tech House Ableton 12 Rack & Template Pack
           </h2>
           <p className="note">
             Join for the free rack and template pack, plus early access to the $7/mo Pro Toolkit:
             custom MIDI rolling-bass generator, saved presets, and unlimited arrangement exports.
-            The free calculators on this page stay free.
+            The free calculators in Tools stay free.
           </p>
           {signups != null && signups >= SIGNUP_BADGE_MIN ? (
             <p className="note" style={{ marginTop: 12, fontFamily: "var(--font-plex-mono), monospace" }}>
@@ -43,7 +43,14 @@ export function Waitlist() {
         <SignupForm
           variant="waitlist"
           idPrefix="waitlist"
-          onSubscribed={() => setSignups((current) => (current == null ? current : current + 1))}
+          onSubscribed={() => {
+            fetch("/api/stats")
+              .then((response) => response.json())
+              .then((data: { signups?: number }) => {
+                if (typeof data.signups === "number") setSignups(data.signups);
+              })
+              .catch(() => undefined);
+          }}
         />
       </div>
     </section>

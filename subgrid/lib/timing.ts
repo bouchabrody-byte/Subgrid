@@ -208,7 +208,7 @@ export function liveCopies(bpm: number): LiveCopy[] {
       device: "Compressor",
       label: "Sidechain release, pump",
       value: `${formatMs(eighth)} ms`,
-      hint: "Release lands before the next kick. The usual dark tech house pump.",
+      hint: "Release lands before the next kick. The usual Tech House pump.",
     },
     {
       id: "comp-long",

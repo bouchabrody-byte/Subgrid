@@ -23,7 +23,7 @@ export const affiliates: AffiliateItem[] = [
     name: "Serum 2",
     maker: "Xfer Records",
     category: "synth",
-    blurb: "Wavetable workhorse for rolling basses, metallic stabs, and dark club leads.",
+    blurb: "Wavetable workhorse for rolling basses, metallic stabs, and Tech House leads.",
     url: "https://xferrecords.com/products/serum-2",
   },
   {

@@ -1,4 +1,5 @@
 import { affiliateById } from "@/data/affiliates";
+import { resolveClick } from "@/lib/analytics";
 import { sql } from "@/lib/db";
 import { allow, clientKey, tooLarge } from "@/lib/rateLimit";
 
@@ -28,19 +29,23 @@ export async function POST(request: Request) {
     const text = await request.text();
     body = JSON.parse(text);
   } catch {
-    return Response.json({ ok: false, error: "Send a JSON body with an item id." }, { status: 400 });
+    return Response.json({ ok: false, error: "Send a JSON body with a click target." }, { status: 400 });
   }
 
   const record = body && typeof body === "object" ? (body as Record<string, unknown>) : {};
-  const itemId = typeof record.itemId === "string" ? record.itemId.trim() : "";
-  const item = affiliateById(itemId);
-  const url = item ? safeHttpsUrl(item.url) : null;
-  if (!item || !url) {
-    return Response.json({ ok: false, error: "Unknown gear item." }, { status: 400 });
+  const resolved = resolveClick(record);
+  const affiliate = resolved?.category === "affiliate" ? affiliateById(resolved.itemId) : undefined;
+  const url = resolved?.category === "affiliate" ? (affiliate ? safeHttpsUrl(affiliate.url) : null) : resolved?.url ? safeHttpsUrl(resolved.url) : null;
+  if (!resolved || !url) {
+    return Response.json({ ok: false, error: "Unknown click target." }, { status: 400 });
   }
 
   try {
-    await sql("insert into affiliate_clicks (item_id) values ($1)", [item.id]);
+    await sql("insert into affiliate_clicks (item_id, category, target) values ($1, $2, $3)", [
+      resolved.itemId,
+      resolved.category,
+      resolved.target,
+    ]);
     return Response.json({ ok: true, url });
   } catch {
     return Response.json({ ok: false, error: "Could not record that click.", url }, { status: 500 });

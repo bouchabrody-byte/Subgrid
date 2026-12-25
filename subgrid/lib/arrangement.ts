@@ -105,8 +105,8 @@ export const PRESETS: ArrangementPreset[] = [
     ],
   },
   {
-    id: "hypnotic",
-    name: "Hypnotic Roller",
+    id: "roller",
+    name: "Tech House Roller",
     summary: "160 bars. Longer intro, a short breakdown, and a drop that stays locked for the floor.",
     sections: [
       section(
@@ -131,7 +131,7 @@ export const PRESETS: ArrangementPreset[] = [
         49,
         32,
         ["kick", "sub", "hat", "clap", "perc"],
-        "Hypnotic means repetition with tiny motion. Automate a filter or a perc send every 8 bars. Hold the vocal back.",
+        "Keep the repetition and add tiny motion. Automate a filter or a perc send every 8 bars. Hold the vocal back.",
       ),
       section(
         "break",
@@ -155,7 +155,7 @@ export const PRESETS: ArrangementPreset[] = [
         97,
         48,
         ["kick", "sub", "hat", "clap", "perc", "vocal"],
-        "The long roller. 48 bars of locked drums. Bring the vocal hook in at bar 113 and take it out again at bar 137 so the last stretch stays hypnotic.",
+        "The long roller. 48 bars of locked drums. Bring the vocal hook in at bar 113 and take it out again at bar 137 so the last stretch stays locked.",
       ),
       section(
         "outro",
@@ -163,7 +163,7 @@ export const PRESETS: ArrangementPreset[] = [
         145,
         16,
         ["kick", "hat", "perc"],
-        "Same drum bed as the intro. A matching outro makes the record easy to mix in a dark room.",
+        "Same drum bed as the intro. A matching outro makes the record easy to mix in a club room.",
       ),
     ],
   },
