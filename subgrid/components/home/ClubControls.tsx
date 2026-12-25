@@ -35,6 +35,7 @@ export function ClubControls() {
           −
         </button>
         <span
+          className="club-bpm__value"
           role="spinbutton"
           tabIndex={0}
           aria-valuemin={120}

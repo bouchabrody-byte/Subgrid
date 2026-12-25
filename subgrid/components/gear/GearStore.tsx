@@ -50,12 +50,12 @@ export function GearStore() {
 
   const items = affiliates
     .map((item, index) => ({ item, index }))
-    .filter(({ item }) => category === "all" || item.category === category);
+    .filter(({ item }) => (category === "all" ? item.id !== "ableton-live" : item.category === category));
 
   return (
     <div className="gear-store">
       {category === "all" ? <GearSpotlight /> : null}
-      <div className="gear-filters" role="toolbar" aria-label="Gear categories">
+      <div className="gear-filters panel-swap" role="toolbar" aria-label="Gear categories">
         {categories.map((item) => {
           const count =
             item === "all" ? affiliates.length : affiliates.filter((entry) => entry.category === item).length;
@@ -73,7 +73,7 @@ export function GearStore() {
         })}
       </div>
       {items.length ? (
-        <div className="gear-grid-v2">
+        <div className="gear-grid-v2 panel-swap" key={category}>
           {items.map(({ item, index }) => (
             <GearCard key={item.id} item={item} index={index} />
           ))}
@@ -87,9 +87,12 @@ export function GearStore() {
         </div>
       )}
       <div className="coming-wall">
-        <p>More sample packs, Ableton racks and studio hardware coming soon.</p>
+        <p>More Ableton racks & studio hardware coming soon.</p>
         <Link href="/tools#waitlist">Get notified →</Link>
       </div>
+      <p className="disclosure gear-disclosure">
+        Some outbound links may become affiliate links. We may earn a commission at no extra cost to you.
+      </p>
     </div>
   );
 }

@@ -5,49 +5,92 @@ import { useEffect, useState } from "react";
 import { Arrangement } from "@/components/Arrangement";
 import { Checklist } from "@/components/Checklist";
 import { KeyMap } from "@/components/KeyMap";
+import { PageHeader } from "@/components/PageHeader";
 import { TimingPanel } from "@/components/TimingPanel";
 import { Waitlist } from "@/components/Waitlist";
 import { BPM_MAX, BPM_MIN, BPM_PRESETS, clampBpm, BPM_DEFAULT } from "@/lib/timing";
 
-const PILLS = [
-  { href: "#bpm", label: "BPM Timing" },
-  { href: "#tuning", label: "Kick/Sub Hz" },
-  { href: "#arrangement", label: "Arrangement" },
-  { href: "#mixdown", label: "Mixdown" },
+const TABS = [
+  { id: "bpm", label: "BPM & Timing" },
+  { id: "tuning", label: "Kick & Sub Hz" },
+  { id: "arrangement", label: "Arrangement" },
+  { id: "mixdown", label: "Mixdown" },
 ] as const;
+
+type ToolTab = (typeof TABS)[number]["id"] | "all";
+
+function tabFromHash(hash: string): ToolTab | "waitlist" | null {
+  const id = hash.replace(/^#/, "");
+  if (id === "waitlist") return "waitlist";
+  if (id === "bpm" || id === "tuning" || id === "arrangement" || id === "mixdown") return id;
+  return null;
+}
 
 export function ToolsWorkspace() {
   const [bpm, setBpm] = useState(BPM_DEFAULT);
-  const [active, setActive] = useState("#bpm");
+  const [tab, setTab] = useState<ToolTab>("bpm");
 
   function updateBpm(value: number) {
     setBpm(clampBpm(value));
   }
 
+  function chooseTab(next: ToolTab) {
+    setTab(next);
+    const hash = next === "all" ? "#bpm" : `#${next}`;
+    window.history.replaceState(null, "", hash);
+    const workspace = document.getElementById("tool-workspace");
+    if (workspace && window.scrollY > workspace.offsetTop - 140) {
+      workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   useEffect(() => {
-    const sections = PILLS.map((pill) => document.querySelector(pill.href)).filter(Boolean) as HTMLElement[];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(`#${visible.target.id}`);
-      },
-      { rootMargin: "-40% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const applyHash = () => {
+      const mapped = tabFromHash(window.location.hash);
+      if (mapped === "waitlist") {
+        document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (mapped) setTab(mapped);
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
   }, []);
 
+  const showAll = tab === "all";
+
   return (
-    <div className="tools-workspace wrap">
-      <header className="page-hero">
-        <p className="kicker">TOOLS · ABLETON LIVE 12</p>
-        <h1>Producer toolkit</h1>
-        <p>Timing, kick/sub tuning, arrangement locators and mixdown checks for Tech House.</p>
-      </header>
+    <div className="tools-workspace wrap page-enter">
+      <PageHeader
+        kicker="TOOLS · ABLETON LIVE 12"
+        title="Producer Toolkit"
+        lead="BPM timing, kick/sub tuning, arrangement locators, and mixdown checks—synced to one session tempo."
+      />
 
       <div className="tools-bar">
+        <div className="tools-tabs" role="tablist" aria-label="Studio tools">
+          {TABS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              className={`tools-tab ${tab === item.id ? "active" : ""}`}
+              aria-selected={tab === item.id}
+              onClick={() => chooseTab(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={`tools-tab ${tab === "all" ? "active" : ""}`}
+            aria-pressed={tab === "all"}
+            onClick={() => chooseTab(tab === "all" ? "bpm" : "all")}
+          >
+            All
+          </button>
+        </div>
         <div className="tools-bar__bpm">
           <button type="button" className="bpm-step" onClick={() => updateBpm(bpm - 1)} aria-label="Decrease BPM">
             −
@@ -67,15 +110,6 @@ export function ToolsWorkspace() {
           <button type="button" className="bpm-step" onClick={() => updateBpm(bpm + 1)} aria-label="Increase BPM">
             +
           </button>
-          <input
-            type="range"
-            min={BPM_MIN}
-            max={BPM_MAX}
-            step={1}
-            value={bpm}
-            aria-label="BPM slider"
-            onChange={(event) => updateBpm(Number(event.target.value))}
-          />
           <div className="chip-row">
             {BPM_PRESETS.map((preset) => (
               <button
@@ -90,28 +124,23 @@ export function ToolsWorkspace() {
             ))}
           </div>
         </div>
-        <nav className="tools-pills" aria-label="Tool sections">
-          {PILLS.map((pill) => (
-            <a key={pill.href} href={pill.href} aria-current={active === pill.href ? "location" : undefined}>
-              {pill.label}
-            </a>
-          ))}
-        </nav>
       </div>
 
-      <TimingPanel bpm={bpm} />
-      <KeyMap />
-      <Arrangement bpm={bpm} />
-      <Checklist />
+      <div className="panel-swap" id="tool-workspace" key={tab}>
+        {showAll || tab === "bpm" ? <TimingPanel bpm={bpm} /> : null}
+        {showAll || tab === "tuning" ? <KeyMap /> : null}
+        {showAll || tab === "arrangement" ? <Arrangement bpm={bpm} /> : null}
+        {showAll || tab === "mixdown" ? <Checklist /> : null}
+      </div>
 
       <div className="cross-links">
         <Link className="panel" href="/gear">
           <span>Dial in your rack</span>
           <strong>Browse Plugins & Gear →</strong>
         </Link>
-        <Link className="panel" href="#waitlist">
-          <span>Get the free Tech House Ableton 12 rack & template pack</span>
-          <strong>Join the waitlist →</strong>
+        <Link className="panel" href="/packs">
+          <span>Preview the club catalog</span>
+          <strong>Preview Sample Packs →</strong>
         </Link>
       </div>
 

@@ -42,6 +42,7 @@ export function TimingPanel({ bpm }: { bpm: number }) {
             <div key={String(label)}>
               <span>{label}</span>
               <b>{formatMs(ms ?? 0)} ms</b>
+              <CopyButton value={formatMs(ms ?? 0)} label="Copy" className="copy-pill" />
             </div>
           );
         })}
@@ -107,13 +108,15 @@ export function TimingPanel({ bpm }: { bpm: number }) {
           </div>
           <div className="live-grid">
             {copies.map((item) => (
-              <div className="live-item" key={item.id}>
-                <small>
-                  {item.device} · {item.label}
-                </small>
+              <div className="live-item tool-copy-card" key={item.id}>
+                <div className="live-item__top">
+                  <small>
+                    {item.device} · {item.label}
+                  </small>
+                  <CopyButton value={item.value.replace(" ms", "").replace(" Hz", "")} label="Copy" className="copy-pill" />
+                </div>
                 <strong>{item.value}</strong>
                 <span>{item.hint}</span>
-                <CopyButton value={item.value.replace(" ms", "").replace(" Hz", "")} label="Copy value" />
               </div>
             ))}
           </div>

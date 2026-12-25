@@ -51,31 +51,32 @@ export function Checklist() {
             DJ intro / outro phrasing. Progress stays in this browser.
           </p>
         </div>
-        <div className="hz-hero">
-          <b style={{ fontSize: 28 }}>
+        <div className="checklist-meter">
+          <b>
             {completed}/{CHECKLIST.length}
           </b>
+          <div className="progress" aria-hidden="true">
+            <i style={{ width: `${ratio * 100}%` }} />
+          </div>
           {completed === CHECKLIST.length ? <span className="club-ready">Club-ready.</span> : null}
+          {confirmReset ? (
+            <p className="note">
+              Reset?{" "}
+              <button type="button" className="ghost" onClick={resetChecklist}>
+                Yes
+              </button>{" "}
+              <button type="button" className="ghost" onClick={() => setConfirmReset(false)}>
+                Cancel
+              </button>
+            </p>
+          ) : (
+            <button type="button" className="ghost" onClick={() => setConfirmReset(true)}>
+              Reset
+            </button>
+          )}
         </div>
       </div>
-      <div className="progress" aria-hidden="true">
-        <i style={{ width: `${ratio * 100}%` }} />
-      </div>
-      {confirmReset ? (
-        <p className="note">
-          Reset?{" "}
-          <button type="button" className="ghost" onClick={resetChecklist}>
-            Yes
-          </button>{" "}
-          <button type="button" className="ghost" onClick={() => setConfirmReset(false)}>
-            Cancel
-          </button>
-        </p>
-      ) : (
-        <button type="button" className="ghost" onClick={() => setConfirmReset(true)}>
-          Reset checklist
-        </button>
-      )}
+      <div className="check-groups">
       {[...new Set(CHECKLIST.map((item) => item.group))].map((group) => {
         const items = CHECKLIST.filter((item) => item.group === group);
         const groupDone = items.filter((item) => done[item.id]).length;
@@ -104,6 +105,7 @@ export function Checklist() {
           </div>
         );
       })}
+      </div>
     </section>
   );
 }

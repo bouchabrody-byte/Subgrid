@@ -28,9 +28,11 @@ export function GearCard({
         <small>
           {item.maker} · {item.category}
         </small>
-        <span>{slot}</span>
+        <span className="gear-card-v2__meta">
+          {presentation?.badge ? <em className="gear-badge">{presentation.badge}</em> : null}
+          <span>{slot}</span>
+        </span>
       </div>
-      {presentation?.badge ? <em className="gear-badge">{presentation.badge}</em> : null}
       <h3>{item.name}</h3>
       <p>{item.blurb}</p>
       {presentation?.highlight ? <p className="gear-highlight">{presentation.highlight}</p> : null}

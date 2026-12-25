@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/PageHeader";
 import { GearStore } from "@/components/gear/GearStore";
 
 export const metadata: Metadata = {
@@ -7,13 +8,12 @@ export const metadata: Metadata = {
 
 export default function GearPage() {
   return (
-    <div className="gear-page wrap">
-      <header className="page-hero">
-        <p className="kicker">PLUGINS & GEAR · CURATED</p>
-        <h1>Plugins & Gear</h1>
-        <p>A short list of tools that earn their place in a Tech House session. Outbound clicks are counted in aggregate.</p>
-        <p className="disclosure">Some links may become affiliate links.</p>
-      </header>
+    <div className="gear-page wrap page-enter">
+      <PageHeader
+        kicker="PLUGINS & GEAR · CURATED RACK"
+        title="Plugins & Gear"
+        lead="The synths, drums, mixing plugins, DAW, and monitors we actually trust in a peak-time Tech House session."
+      />
       <GearStore />
     </div>
   );

@@ -2,26 +2,39 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AudioPreviewBar } from "@/components/AudioPreviewBar";
+import { PageHeader } from "@/components/PageHeader";
+import { useClub } from "@/components/club/ClubAudioProvider";
 
-const PREVIEW_SRC = "/audio/homepage-club-loop.mp3?v=3";
 const BOOKING_EMAIL = "subgridhq@gmail.com";
 
-function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-  const whole = Math.floor(seconds);
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
-}
+const TRACKS = [
+  {
+    id: "madness",
+    title: "MADNESS (Club Snippet)",
+    meta: "130 BPM · F Minor · 0:29",
+    src: "/audio/madness-homepage-snippet.mp3?v=1",
+  },
+  {
+    id: "club-id",
+    title: "SUBGRID Club ID — Studio Preview",
+    meta: "134 BPM · Peak-Time ID · 0:28",
+    src: "/audio/homepage-club-loop.mp3?v=3",
+  },
+] as const;
 
 export function MusicStudio() {
+  const club = useClub();
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [playingId, setPlayingId] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [durations, setDurations] = useState<Record<string, number>>({});
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const audio = new Audio(PREVIEW_SRC);
+    const audio = new Audio();
     audio.preload = "metadata";
     audioRef.current = audio;
     const sync = () => {
@@ -30,7 +43,7 @@ export function MusicStudio() {
       setProgress(audio.duration ? audio.currentTime / audio.duration : 0);
     };
     const onEnded = () => {
-      setPlaying(false);
+      setPlayingId(null);
       setProgress(0);
       setElapsed(0);
     };
@@ -46,20 +59,68 @@ export function MusicStudio() {
     };
   }, []);
 
-  async function togglePreview() {
+  useEffect(() => {
+    const probes = TRACKS.map((track) => {
+      const probe = new Audio();
+      probe.preload = "metadata";
+      const onMeta = () => {
+        if (Number.isFinite(probe.duration) && probe.duration > 0) {
+          setDurations((current) => ({ ...current, [track.id]: probe.duration }));
+        }
+      };
+      probe.addEventListener("loadedmetadata", onMeta);
+      probe.src = track.src;
+      return () => {
+        probe.removeEventListener("loadedmetadata", onMeta);
+        probe.src = "";
+      };
+    });
+    return () => probes.forEach((stop) => stop());
+  }, []);
+
+  useEffect(() => {
+    if (club.isPlaying) {
+      audioRef.current?.pause();
+      setPlayingId(null);
+    }
+  }, [club.isPlaying]);
+
+  async function toggleTrack(id: string, src: string) {
     const audio = audioRef.current;
     if (!audio) return;
-    if (playing) {
+    if (playingId === id) {
       audio.pause();
-      setPlaying(false);
+      setPlayingId(null);
       return;
     }
+    if (club.isPlaying) club.pause();
+    audio.pause();
+    audio.src = src;
     try {
       await audio.play();
-      setPlaying(true);
+      setPlayingId(id);
     } catch {
-      setPlaying(false);
+      setPlayingId(null);
     }
+  }
+
+  async function seekTrack(id: string, src: string, ratio: number) {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (playingId !== id) {
+      if (club.isPlaying) club.pause();
+      audio.pause();
+      audio.src = src;
+      try {
+        await audio.play();
+        setPlayingId(id);
+      } catch {
+        setPlayingId(null);
+        return;
+      }
+    }
+    const length = audio.duration || durations[id] || 0;
+    if (length > 0) audio.currentTime = Math.min(length, Math.max(0, ratio * length));
   }
 
   async function copyEmail() {
@@ -83,56 +144,73 @@ export function MusicStudio() {
   }
 
   return (
-    <div className="music-page wrap">
-      <header className="page-hero music-hero">
-        <p className="kicker">DJ / PRODUCER · COLORADO · PEAK-TIME TECH HOUSE</p>
-        <h1>SUBGRID — Music & DJ Project</h1>
-        <p>
-          SUBGRID is a Colorado DJ and producer project and an independent peak-time tech house label,
-          built alongside the producer toolkit. The sound sits with Odd Mob, Chris Lake, and Max Styler:
-          club records, DJ sets, and tools for the same rooms.
-        </p>
-        <div className="home-hero__ctas">
-          <a className="btn-primary" href={`mailto:${BOOKING_EMAIL}`}>
-            Booking & Promo Inquiries
-          </a>
-          <Link className="btn-secondary" href="/packs">
-            Explore Sample Packs
-          </Link>
+    <div className="music-page wrap page-enter">
+      <PageHeader
+        kicker="DJ / PRODUCER · COLORADO · PEAK-TIME TECH HOUSE"
+        title="SUBGRID — Music & DJ Project"
+        lead="Colorado DJ & producer project and independent peak-time tech house label—Odd Mob, Chris Lake, and Max Styler energy, built for late-night rooms."
+        actions={
+          <div className="home-hero__ctas">
+            <a className="btn-primary" href={`mailto:${BOOKING_EMAIL}`}>
+              Booking & Promo Inquiries
+            </a>
+            <Link className="btn-secondary" href="/packs">
+              Explore Sample Packs
+            </Link>
+          </div>
+        }
+      />
+
+      <section className="music-section" aria-labelledby="booth-heading">
+        <div className="music-section__head">
+          <p className="kicker">LISTEN · STUDIO PREVIEWS</p>
+          <h2 id="booth-heading">In the booth</h2>
         </div>
-      </header>
+        <div className="music-deck">
+          {TRACKS.map((track) => {
+            const playing = playingId === track.id;
+            const known = durations[track.id] ?? 0;
+            return (
+              <article className={`music-track ${playing ? "is-playing" : ""}`} key={track.id}>
+                <div>
+                  <h3>{track.title}</h3>
+                  <p>{track.meta}</p>
+                </div>
+                <AudioPreviewBar
+                  id={track.id}
+                  label={track.title}
+                  playing={playing}
+                  progress={playing ? progress : 0}
+                  elapsed={playing ? elapsed : 0}
+                  duration={playing ? duration || known : known}
+                  onToggle={() => void toggleTrack(track.id, track.src)}
+                  onSeek={(ratio) => void seekTrack(track.id, track.src, ratio)}
+                />
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="music-section" aria-labelledby="releases-heading">
         <div className="music-section__head">
-          <p className="kicker">RELEASES & CLUB MIXES</p>
-          <h2 id="releases-heading">On the grid</h2>
+          <p className="kicker">UPCOMING</p>
+          <h2 id="releases-heading">On the release grid</h2>
         </div>
-        <div className="music-grid">
-          <article className="music-card">
-            <p className="kicker">IN PRODUCTION</p>
+        <div className="music-pipeline">
+          <article className="music-card music-card--status">
+            <p className="kicker">
+              <i className="status-dot status-dot--live" /> IN PRODUCTION
+            </p>
             <h3>Debut Single</h3>
             <p>Peak-time club tech house single. Studio work is underway for the first SUBGRID release.</p>
           </article>
-          <article className="music-card">
-            <p className="kicker">COMING SOON</p>
+          <article className="music-card music-card--status">
+            <p className="kicker">
+              <i className="status-dot status-dot--soon" /> COMING SOON
+            </p>
             <h3>SUBGRID Club Mix Vol. 01</h3>
             <p>A club mix built for peak-time floors. The first volume lands after the debut single.</p>
-          </article>
-          <article className="music-card music-card--preview">
-            <p className="kicker">STUDIO PREVIEW</p>
-            <h3>SUBGRID Club ID — Studio Preview</h3>
-            <p>Play the current 134 BPM club loop from the studio while the debut single is in production.</p>
-            <div className="pack-preview">
-              <button type="button" className="pack-preview__play" onClick={() => void togglePreview()} aria-pressed={playing}>
-                {playing ? "Pause preview" : "Play preview"}
-              </button>
-              <div className="pack-preview__bar" aria-hidden="true">
-                <i style={{ width: `${Math.round(progress * 100)}%` }} />
-              </div>
-              <span className="pack-preview__time">
-                {formatTime(elapsed)} / {formatTime(duration)}
-              </span>
-            </div>
           </article>
         </div>
       </section>
@@ -140,24 +218,12 @@ export function MusicStudio() {
       <section className="music-section" aria-labelledby="channels-heading">
         <div className="music-section__head">
           <p className="kicker">CHANNELS</p>
-          <h2 id="channels-heading">Find SUBGRID</h2>
+          <h2 id="channels-heading">Follow SUBGRID</h2>
         </div>
         <div className="music-channels">
-          <article className="music-card">
-            <p className="kicker">READY SLOT</p>
-            <h3>SoundCloud</h3>
-            <p>@subgridtools · SUBGRID</p>
-            <p className="note">Embed and profile link go here when the channel is published.</p>
-          </article>
-          <article className="music-card">
-            <p className="kicker">READY SLOT</p>
-            <h3>YouTube</h3>
-            <p>@subgridtools · SUBGRID</p>
-            <p className="note">Embed and channel link go here when the channel is published.</p>
-          </article>
           <a className="music-card music-card--link" href="https://x.com/Subgridtools" target="_blank" rel="noopener noreferrer">
             <p className="kicker">LIVE</p>
-            <h3>X</h3>
+            <h3>X ↗</h3>
             <p>@Subgridtools</p>
           </a>
           <a
@@ -167,18 +233,19 @@ export function MusicStudio() {
             rel="noopener noreferrer"
           >
             <p className="kicker">LIVE</p>
-            <h3>Instagram</h3>
+            <h3>Instagram ↗</h3>
             <p>@subgridtools</p>
           </a>
           <a className="music-card music-card--link" href="https://www.tiktok.com/@subgrid" target="_blank" rel="noopener noreferrer">
             <p className="kicker">LIVE</p>
-            <h3>TikTok</h3>
+            <h3>TikTok ↗</h3>
             <p>@subgrid</p>
           </a>
         </div>
+        <p className="note music-channels__note">SoundCloud & YouTube DJ sets launching with the debut single.</p>
       </section>
 
-      <section className="music-section" aria-labelledby="epk-heading">
+      <section className="music-section" aria-labelledby="epk-heading" id="epk">
         <div className="music-section__head">
           <p className="kicker">DJ ELECTRONIC PRESS KIT</p>
           <h2 id="epk-heading">Promoter sheet</h2>
@@ -200,8 +267,8 @@ export function MusicStudio() {
             <dt>Booking / Promo Contact</dt>
             <dd>
               <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
-              <button type="button" className="btn-secondary music-copy" onClick={() => void copyEmail()}>
-                {copied ? "Copied" : "Copy email"}
+              <button type="button" className={`btn-secondary music-copy ${copied ? "is-copied" : ""}`} onClick={() => void copyEmail()}>
+                {copied ? "Copied ✓" : "Copy email"}
               </button>
             </dd>
           </div>

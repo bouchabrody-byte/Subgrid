@@ -10,13 +10,20 @@ export function GearSpotlight() {
   const index = affiliates.findIndex((entry) => entry.id === item.id);
 
   return (
-    <section className="gear-spotlight">
+    <section className="gear-spotlight" id="ableton-live">
       <div>
-        <p className="kicker">FEATURED · DAW</p>
+        <p className="kicker">FEATURED · DAW · SG-G{String(index + 1).padStart(2, "0")}</p>
         <h2>{item.name}</h2>
         <p>{item.blurb}</p>
+      </div>
+      <div className="gear-spotlight__actions">
+        <div className="gear-spotlight__pills">
+          <span>Session View</span>
+          <span>Locators</span>
+          <span>Live 12 → 13 Upgrade</span>
+        </div>
         <a
-          className="ghost gear-open"
+          className="btn-primary gear-open"
           href={item.url}
           target="_blank"
           rel="noopener sponsored"
@@ -25,19 +32,12 @@ export function GearSpotlight() {
             if (event.button === 1) sendTracking("/api/track-click", { target: `affiliate:${item.id}`, category: "affiliate" });
           }}
         >
-          View at {item.maker} <span aria-hidden="true">↗</span>
+          View at Ableton ↗
           <span className="sr-only">{item.name} (opens in a new tab)</span>
         </a>
-        <Link href="/tools">Pair it with the toolkit →</Link>
-      </div>
-      <div className="device-rack" aria-hidden="true">
-        {["SERUM 2", "KICK 3", "PRO-Q 4"].map((label) => (
-          <div key={label}>
-            <i className="led on" />
-            <span>{label}</span>
-          </div>
-        ))}
-        <span className="sr-only">SG-G{String(index + 1).padStart(2, "0")}</span>
+        <Link className="btn-secondary" href="/tools">
+          Pair with the Toolkit →
+        </Link>
       </div>
     </section>
   );

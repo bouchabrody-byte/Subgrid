@@ -39,24 +39,21 @@ export function Arrangement({ bpm }: { bpm: number }) {
             copy an Ableton Live 12 locator sheet.
           </p>
         </div>
-        <div className="chip-row">
+        <div className="chip-row arrangement-actions">
+          {PRESETS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`chip ${item.id === preset.id ? "active" : ""}`}
+              aria-pressed={item.id === preset.id}
+              onClick={() => choosePreset(item.id)}
+            >
+              {item.name}
+            </button>
+          ))}
           <CopyButton value={textSheet} label="Copy locator sheet" />
           <CopyButton value={csvSheet} label="Copy CSV" />
         </div>
-      </div>
-
-      <div className="preset-tabs">
-        {PRESETS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`chip ${item.id === preset.id ? "active" : ""}`}
-            aria-pressed={item.id === preset.id}
-            onClick={() => choosePreset(item.id)}
-          >
-            {item.name}
-          </button>
-        ))}
       </div>
       <p className="note" style={{ marginBottom: 12 }}>
         {preset.summary} Length {bars} bars · {formatClock(barsToSeconds(bpm, bars))}.
