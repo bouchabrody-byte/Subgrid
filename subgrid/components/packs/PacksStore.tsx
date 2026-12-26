@@ -5,7 +5,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { AudioPreviewBar } from "@/components/AudioPreviewBar";
 import { PageHeader } from "@/components/PageHeader";
 import { useClub } from "@/components/club/ClubAudioProvider";
-import { packs, type PackItem } from "@/data/packs";
+import { HOLIDAY_SALE_LABEL, packs, type PackItem } from "@/data/packs";
 import { packTarget, PRO_MEMBERSHIP_TARGET } from "@/lib/analytics";
 import { sendTracking } from "@/lib/beacon";
 
@@ -158,9 +158,9 @@ export function PacksStore() {
   return (
     <div className="packs-page wrap page-enter">
       <PageHeader
-        kicker="SAMPLE PACKS · CLUB READY"
+        kicker="SAMPLE PACKS · HOLIDAY SALE"
         title="Sample Packs & Pro"
-        lead="24-bit WAV drums, rolling basslines, MIDI, and Serum wavetables built for peak-time club sets. Preview everything in your browser."
+        lead="24-bit WAV drums, rolling basslines, MIDI, and Serum wavetables built for peak-time club sets. Vol. 1 packs are $10 and the All-4 Bundle is $29 for the holidays. Preview everything in your browser."
         actions={
           <div className="page-jump">
             <a href="#pro">Pro ($7/mo)</a>
@@ -262,8 +262,11 @@ export function PacksStore() {
 
       <section className="pack-standalone" id="standalone">
         <div className="pack-standalone__head">
-          <p className="kicker">STANDALONE VOLUMES</p>
-          <p>One-time purchase on Gumroad. Instant royalty-free download.</p>
+          <div className="pack-standalone__kicker">
+            <p className="kicker">STANDALONE VOLUMES</p>
+            <span className="holiday-sale-pill">{HOLIDAY_SALE_LABEL}</span>
+          </div>
+          <p>Holiday pricing on every Vol. 1 pack. One-time purchase on Gumroad. Instant royalty-free download.</p>
         </div>
         <div className="packs-grid">
           {paidPacks.map((pack) => (
@@ -281,7 +284,10 @@ export function PacksStore() {
       {bundle ? (
         <section className="pack-bundle" id="all-4-bundle">
           <div>
-            <p className="kicker">BUNDLE · SAVE $32</p>
+            <div className="pack-bundle__kicker">
+              <p className="kicker">BUNDLE · SAVE $11 · $40 VALUE</p>
+              <span className="holiday-sale-pill">{HOLIDAY_SALE_LABEL}</span>
+            </div>
             <h2>{bundle.name}</h2>
             <p>196 24-bit WAVs · 49 MIDIs — Includes Tech House, Afro House, Latin House & Bass House Vol. 1.</p>
             <div className="pack-bundle__tags">
@@ -292,8 +298,14 @@ export function PacksStore() {
             </div>
           </div>
           <div className="pack-bundle__buy">
-            <p className="pack-bundle__was">$81</p>
-            <p className="pack-bundle__now">$49</p>
+            <p className="pack-bundle__was">
+              <span className="sr-only">Original price </span>
+              {bundle.compareAtPriceLabel ?? "$49"}
+            </p>
+            <p className="pack-bundle__now">
+              <span className="sr-only">Holiday sale price </span>
+              {bundle.priceLabel}
+            </p>
             {bundle.checkoutUrl ? (
               <a
                 className="btn-primary pack-card__cta"
@@ -305,7 +317,7 @@ export function PacksStore() {
                   if (event.button === 1) sendTracking("/api/track-click", { target: packTarget(bundle.id), category: "pack" });
                 }}
               >
-                Get All 4 Packs — $49 →
+                Get All 4 Packs — {bundle.priceLabel} →
               </a>
             ) : null}
           </div>
@@ -318,6 +330,21 @@ export function PacksStore() {
         <span>Instant Gumroad Delivery</span>
       </p>
     </div>
+  );
+}
+
+function PackPrice({ pack }: { pack: PackItem }) {
+  return (
+    <p className="pack-card__price">
+      {pack.compareAtPriceLabel ? (
+        <s className="pack-card__was">
+          <span className="sr-only">Original price </span>
+          {pack.compareAtPriceLabel}
+        </s>
+      ) : null}
+      {pack.compareAtPriceLabel ? <span className="sr-only">Holiday sale price </span> : null}
+      <span>{pack.priceLabel}</span>
+    </p>
   );
 }
 
@@ -345,11 +372,14 @@ function PackCard({
         <small>
           {pack.bpm} · {pack.contents}
         </small>
-        {pack.badge ? <em className="gear-badge">{pack.badge}</em> : null}
+        <div className="pack-card__badges">
+          {pack.compareAtPriceLabel ? <span className="holiday-sale-pill">{HOLIDAY_SALE_LABEL}</span> : null}
+          {pack.badge ? <em className="gear-badge">{pack.badge}</em> : null}
+        </div>
       </div>
       <div className="pack-card__title">
         <h3>{pack.name}</h3>
-        <p className="pack-card__price">{pack.priceLabel}</p>
+        <PackPrice pack={pack} />
       </div>
       <p className="pack-card__blurb">{pack.blurb}</p>
       {pack.previewUrl ? (

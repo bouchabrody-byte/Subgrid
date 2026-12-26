@@ -5,6 +5,7 @@ export type PackItem = {
   name: string;
   kind: PackKind;
   priceLabel: string;
+  compareAtPriceLabel?: string;
   badge?: string;
   bpm: string;
   contents: string;
@@ -13,6 +14,8 @@ export type PackItem = {
   downloadUrl: string | null;
   checkoutUrl: string | null;
 };
+
+export const HOLIDAY_SALE_LABEL = "Holiday Sale";
 
 export const packs: PackItem[] = [
   {
@@ -31,7 +34,8 @@ export const packs: PackItem[] = [
     id: "tech-house",
     name: "Tech House Vol. 1",
     kind: "paid",
-    priceLabel: "$19",
+    priceLabel: "$10",
+    compareAtPriceLabel: "$19",
     badge: "Flagship",
     bpm: "128 BPM",
     contents: "60 24-bit WAVs · 14 MIDIs",
@@ -44,7 +48,8 @@ export const packs: PackItem[] = [
     id: "afro-house",
     name: "Afro House Vol. 1",
     kind: "paid",
-    priceLabel: "$19",
+    priceLabel: "$10",
+    compareAtPriceLabel: "$19",
     bpm: "120–122 BPM",
     contents: "44 24-bit WAVs · 13 MIDIs",
     blurb: "Organic percussion, log drums, hypnotic deep grooves.",
@@ -56,7 +61,8 @@ export const packs: PackItem[] = [
     id: "latin-house",
     name: "Latin House Vol. 1",
     kind: "paid",
-    priceLabel: "$19",
+    priceLabel: "$10",
+    compareAtPriceLabel: "$19",
     bpm: "124–126 BPM",
     contents: "42 24-bit WAVs · 9 MIDIs",
     blurb: "Timbales, congas, brass/piano stabs, rolling basslines.",
@@ -68,7 +74,8 @@ export const packs: PackItem[] = [
     id: "bass-house",
     name: "Bass House Vol. 1",
     kind: "paid",
-    priceLabel: "$24",
+    priceLabel: "$10",
+    compareAtPriceLabel: "$24",
     bpm: "128 BPM",
     contents: "50 24-bit WAVs · 13 MIDIs",
     blurb: "Heavy FM/wobble basslines, festival drums, build risers.",
@@ -80,8 +87,9 @@ export const packs: PackItem[] = [
     id: "all-4-bundle",
     name: "All-4 Producer Bundle",
     kind: "bundle",
-    priceLabel: "$49",
-    badge: "Save $32",
+    priceLabel: "$29",
+    compareAtPriceLabel: "$49",
+    badge: "Save $11",
     bpm: "120–128 BPM",
     contents: "196 WAVs · 49 MIDIs",
     blurb: "Includes Tech House, Afro House, Latin House & Bass House Vol. 1.",
