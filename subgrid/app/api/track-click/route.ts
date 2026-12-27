@@ -1,4 +1,5 @@
 import { affiliateById } from "@/data/affiliates";
+import { SUPPORT_MAILTO } from "@/data/links";
 import { resolveClick } from "@/lib/analytics";
 import { sql } from "@/lib/db";
 import { allow, clientKey, tooLarge } from "@/lib/rateLimit";
@@ -14,6 +15,11 @@ function safeHttpsUrl(url: string): string | null {
   } catch {
     return null;
   }
+}
+
+function safeClickUrl(url: string): string | null {
+  if (url === SUPPORT_MAILTO) return url;
+  return safeHttpsUrl(url);
 }
 
 export async function POST(request: Request) {
@@ -35,7 +41,14 @@ export async function POST(request: Request) {
   const record = body && typeof body === "object" ? (body as Record<string, unknown>) : {};
   const resolved = resolveClick(record);
   const affiliate = resolved?.category === "affiliate" ? affiliateById(resolved.itemId) : undefined;
-  const url = resolved?.category === "affiliate" ? (affiliate ? safeHttpsUrl(affiliate.url) : null) : resolved?.url ? safeHttpsUrl(resolved.url) : null;
+  const url =
+    resolved?.category === "affiliate"
+      ? affiliate
+        ? safeHttpsUrl(affiliate.url)
+        : null
+      : resolved?.url
+        ? safeClickUrl(resolved.url)
+        : null;
   if (!resolved || !url) {
     return Response.json({ ok: false, error: "Unknown click target." }, { status: 400 });
   }

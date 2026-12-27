@@ -221,28 +221,52 @@ export function MusicStudio() {
           <h2 id="channels-heading">Follow SUBGRID</h2>
         </div>
         <div className="music-channels">
-          <a className="music-card music-card--link" href="https://x.com/Subgridtools" target="_blank" rel="noopener noreferrer">
+          <a
+            className="music-card music-card--link"
+            href="https://soundcloud.com/subgridmusic"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <p className="kicker">LIVE</p>
-            <h3>X ↗</h3>
-            <p>@Subgridtools</p>
+            <h3>SoundCloud ↗</h3>
+            <p>subgridmusic</p>
           </a>
           <a
             className="music-card music-card--link"
-            href="https://www.instagram.com/subgridtools/"
+            href="https://www.youtube.com/@subgridmusic"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <p className="kicker">LIVE</p>
+            <h3>YouTube ↗</h3>
+            <p>@subgridmusic</p>
+          </a>
+          <a className="music-card music-card--link" href="https://x.com/subgridmusic" target="_blank" rel="noopener noreferrer">
+            <p className="kicker">LIVE</p>
+            <h3>X ↗</h3>
+            <p>@subgridmusic</p>
+          </a>
+          <a
+            className="music-card music-card--link"
+            href="https://www.instagram.com/subgridmusic/"
             target="_blank"
             rel="noopener noreferrer"
           >
             <p className="kicker">LIVE</p>
             <h3>Instagram ↗</h3>
-            <p>@subgridtools</p>
+            <p>@subgridmusic</p>
           </a>
-          <a className="music-card music-card--link" href="https://www.tiktok.com/@subgrid" target="_blank" rel="noopener noreferrer">
+          <a
+            className="music-card music-card--link"
+            href="https://www.tiktok.com/@subgridmusic4"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <p className="kicker">LIVE</p>
             <h3>TikTok ↗</h3>
-            <p>@subgrid</p>
+            <p>@subgridmusic4</p>
           </a>
         </div>
-        <p className="note music-channels__note">SoundCloud & YouTube DJ sets launching with the debut single.</p>
       </section>
 
       <section className="music-section" aria-labelledby="epk-heading" id="epk">

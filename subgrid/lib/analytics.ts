@@ -1,7 +1,8 @@
 import { affiliateIds } from "@/data/affiliates";
+import { LINK_HUB_ITEMS, linkHubById, linkHubTarget, linkHubTrackUrl } from "@/data/links";
 import { packById } from "@/data/packs";
 
-export const TRACKED_PATHS = ["/", "/tools", "/packs", "/gear", "/music"] as const;
+export const TRACKED_PATHS = ["/", "/tools", "/packs", "/gear", "/music", "/links"] as const;
 export type TrackedPath = (typeof TRACKED_PATHS)[number];
 
 export const PACK_TARGETS: Record<string, string> = {
@@ -15,7 +16,11 @@ export const PACK_TARGETS: Record<string, string> = {
 export const PRO_MEMBERSHIP_TARGET = "pro:membership";
 export const PRO_MEMBERSHIP_URL = "https://subgridtools.gumroad.com/l/pro";
 
-export type ClickCategory = "pack" | "affiliate";
+export const LINK_TARGETS: Record<string, string> = Object.fromEntries(
+  LINK_HUB_ITEMS.map((item) => [item.id, linkHubTarget(item.id)]),
+);
+
+export type ClickCategory = "pack" | "affiliate" | "link";
 
 export function isTrackedPath(value: string): value is TrackedPath {
   return (TRACKED_PATHS as readonly string[]).includes(value);
@@ -35,7 +40,10 @@ export function resolveClick(input: {
   itemId?: unknown;
 }): { category: ClickCategory; target: string; itemId: string; url: string | null } | null {
   const target = typeof input.target === "string" ? input.target.trim() : "";
-  const category = input.category === "pack" || input.category === "affiliate" ? input.category : null;
+  const category =
+    input.category === "pack" || input.category === "affiliate" || input.category === "link"
+      ? input.category
+      : null;
   const itemId = typeof input.itemId === "string" ? input.itemId.trim() : "";
 
   if (target === PRO_MEMBERSHIP_TARGET || itemId === PRO_MEMBERSHIP_TARGET) {
@@ -50,6 +58,15 @@ export function resolveClick(input: {
     if (!pack || !mapped || !pack.checkoutUrl) return null;
     if (category && category !== "pack") return null;
     return { category: "pack", target: mapped, itemId: pack.id, url: pack.checkoutUrl };
+  }
+
+  if (category === "link" || target.startsWith("link:")) {
+    const linkId = target.startsWith("link:") ? target.slice("link:".length) : itemId;
+    const item = linkHubById(linkId);
+    const mapped = item ? LINK_TARGETS[item.id] : null;
+    if (!item || !mapped) return null;
+    if (category && category !== "link") return null;
+    return { category: "link", target: mapped, itemId: item.id, url: linkHubTrackUrl(item) };
   }
 
   const affiliateId = target.startsWith("affiliate:") ? target.slice("affiliate:".length) : itemId;

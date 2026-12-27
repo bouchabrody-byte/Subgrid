@@ -26,10 +26,22 @@ const plexMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://subgridtools.com"),
   title: "SUBGRID — Tech House BPM, Delay & Ableton Live 12 Toolkit",
   description:
     "Free tech house producer toolkit: BPM to ms and Hz, club reverb times, kick and sub frequency map, Ableton Live 12 arrangement locators, and a club-readiness mixdown checklist.",
   icons: { icon: "/favicon.svg" },
+  openGraph: {
+    title: "SUBGRID",
+    description:
+      "Tech House toolkit for BPM timing, kick and sub tuning, Ableton Live 12 arrangement, and club-ready mixdown.",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SUBGRID",
+    images: ["/og.jpg"],
+  },
 };
 
 export default function RootLayout({
@@ -39,20 +51,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <meta property="og:title" content="SUBGRID" />
-        <meta
-          property="og:description"
-          content="Tech House toolkit for BPM timing, kick and sub tuning, Ableton Live 12 arrangement, and club-ready mixdown."
-        />
-        <meta property="og:image" content="/og.jpg" />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="SUBGRID" />
-        <meta name="twitter:image" content="/og.jpg" />
-      </head>
       <body className={`${plexSans.variable} ${plexMono.variable} antialiased`}>
         <VisitTracker />
         <ClubAudioProvider>
