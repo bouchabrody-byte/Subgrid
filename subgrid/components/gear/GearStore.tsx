@@ -14,6 +14,7 @@ const LABELS: Record<string, string> = {
   mix: "Mixing",
   daw: "DAW",
   monitors: "Monitors",
+  distribution: "Distribution",
 };
 
 function labelFor(category: string): string {

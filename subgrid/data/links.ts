@@ -67,6 +67,13 @@ export const LINK_HUB_SECTIONS: LinkHubSection[] = [
             external: false,
           },
           {
+            id: "distrokid",
+            href: "https://distrokid.com/vip/seven/14484103",
+            label: "DistroKid — 7% Off Distribution",
+            detail: "Release peak-time club tracks to Spotify & Apple Music",
+            external: true,
+          },
+          {
             id: "home",
             href: "/",
             label: "SUBGRID Main Site",

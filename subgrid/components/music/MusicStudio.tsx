@@ -10,6 +10,7 @@ const BOOKING_EMAIL = "subgridhq@gmail.com";
 
 const SPOTIFY_ARTIST = "https://open.spotify.com/artist/6Ay2LSnsiCwOckZYesLMX9";
 const APPLE_MUSIC_ARTIST = "https://music.apple.com/us/artist/subgrid/6851980633";
+const DISTROKID_REFERRAL = "https://distrokid.com/vip/seven/14484103";
 
 const TRACKS = [
   {
@@ -300,6 +301,16 @@ export function MusicStudio() {
             <p className="kicker">LIVE</p>
             <h3>TikTok ↗</h3>
             <p>@subgridmusic4</p>
+          </a>
+          <a
+            className="music-card music-card--link"
+            href={DISTROKID_REFERRAL}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+          >
+            <p className="kicker">DISTRIBUTION</p>
+            <h3>DistroKid (7% Off) ↗</h3>
+            <p>Release peak-time club tracks</p>
           </a>
         </div>
       </section>

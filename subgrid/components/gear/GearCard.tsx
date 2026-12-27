@@ -26,7 +26,7 @@ export function GearCard({
     <article className={`gear-card-v2 ${variant === "compact" ? "is-compact" : ""}`} id={item.id}>
       <div className="gear-card-v2__top">
         <small>
-          {item.maker} · {item.category}
+          {item.maker} · {item.category === "distribution" ? "distro" : item.category}
         </small>
         <span className="gear-card-v2__meta">
           {presentation?.badge ? <em className="gear-badge">{presentation.badge}</em> : null}
