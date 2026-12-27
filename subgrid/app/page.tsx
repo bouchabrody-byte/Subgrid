@@ -1,5 +1,5 @@
-import { Toolkit } from "@/components/Toolkit";
+import { HomePage } from "@/components/home/HomePage";
 
 export default function Home() {
-  return <Toolkit />;
+  return <HomePage />;
 }

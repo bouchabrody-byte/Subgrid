@@ -1,6 +1,6 @@
 # SUBGRID
 
-Free Tech House & Ableton Live 12 producer toolkit for dark, hypnotic club records.
+Free Tech House & Ableton Live 12 producer toolkit for club records.
 
 ## What it does
 
@@ -9,7 +9,8 @@ Free Tech House & Ableton Live 12 producer toolkit for dark, hypnotic club recor
 - Arrangement blueprints with Ableton locator export
 - Club-readiness mixdown checklist
 - Gear wall with click tracking
-- Email waitlist for the rack pack and Pro tier
+- `/links` hub for tools, packs, music, and socials, with visit and click tracking
+- Email waitlist for the rack pack and Pro tier on the Tools page
 
 ## Swap affiliate links
 
@@ -26,7 +27,7 @@ Local signups and clicks persist in `.pglite/`. Published hosting uses Postgres 
 
 ## Owner stats
 
-`GET /api/stats` returns aggregate signup and click counts only. It never returns email addresses.
+`GET /api/stats` returns aggregate signup, visit, and click counts. It never returns email addresses, IP addresses, or other personal identifiers.
 
 ## Scripts
 

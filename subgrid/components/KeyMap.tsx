@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { CopyButton } from "@/components/CopyButton";
 import {
   NOTE_NAMES,
   SCALES,
@@ -29,9 +30,10 @@ export function KeyMap() {
   const scaleSet = useMemo(() => new Set(degrees.map((degree) => degree.note)), [degrees]);
 
   return (
-    <section className="section" id="keys">
+    <section className="section" id="tuning">
       <div className="section-head">
         <div>
+          <p className="kicker">T-02</p>
           <h2>Kick & sub-bass key map</h2>
           <p>
             Club systems like a kick fundamental in E1–G#1. Pick a root and scale to see the
@@ -98,6 +100,8 @@ export function KeyMap() {
               {reading.sweet ? " · club sweet spot" : ""}
             </span>
             <b>{reading.fundamental.toFixed(3)} Hz</b>
+            <CopyButton value={reading.fundamental.toFixed(3)} label="Copy Hz" />
+            {reading.sweet ? <span className="sweet-badge">CLUB SWEET SPOT</span> : null}
           </div>
           <p className="note">{reading.systemNote}</p>
           <div className="metric">
@@ -127,7 +131,9 @@ export function KeyMap() {
           <p className="note" style={{ marginTop: 12 }}>
             {reading.operatorTip}
           </p>
+          <CopyButton value={reading.operatorTip} label="Copy Operator tip" />
           <p className="note">{reading.eqTip}</p>
+          <CopyButton value={reading.eqTip} label="Copy EQ tip" />
 
           <div className="piano" role="list">
             {NOTE_NAMES.map((note) => {
