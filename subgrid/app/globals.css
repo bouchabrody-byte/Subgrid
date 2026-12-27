@@ -2105,6 +2105,22 @@ tr.is-focus td { background: var(--bg-2); }
 }
 .music-track.is-playing { border-color: var(--line-accent); box-shadow: 0 0 0 1px var(--lime-dim); }
 .music-track h3, .music-card h3 { margin: 0; }
+.music-track__listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 8px 0 0;
+}
+.music-track__listen a {
+  color: var(--lime);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.music-track__listen a:hover,
+.music-track__listen a:focus-visible { text-decoration: underline; }
 .music-pipeline { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .music-channels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 

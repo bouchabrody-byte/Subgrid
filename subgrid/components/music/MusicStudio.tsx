@@ -8,18 +8,25 @@ import { useClub } from "@/components/club/ClubAudioProvider";
 
 const BOOKING_EMAIL = "subgridhq@gmail.com";
 
+const SPOTIFY_ARTIST = "https://open.spotify.com/artist/6Ay2LSnsiCwOckZYesLMX9";
+const APPLE_MUSIC_ARTIST = "https://music.apple.com/us/artist/subgrid/6851980633";
+
 const TRACKS = [
   {
     id: "madness",
     title: "MADNESS (Club Snippet)",
     meta: "130 BPM · F Minor · 0:29",
     src: "/audio/madness-homepage-snippet.mp3?v=1",
+    spotify: "https://open.spotify.com/track/0tuXnorDJq2v1PLNohtzAy",
+    appleMusic: "https://music.apple.com/us/album/madness/6852030673?i=6852030674",
   },
   {
-    id: "club-id",
-    title: "SUBGRID Club ID — Studio Preview",
-    meta: "134 BPM · Peak-Time ID · 0:28",
-    src: "/audio/homepage-club-loop.mp3?v=3",
+    id: "in-my-mind",
+    title: "IN MY MIND",
+    meta: "Peak-Time Club Tech House · 0:30",
+    src: "/audio/in-my-mind-preview.mp3",
+    spotify: "https://open.spotify.com/track/1u05H16ClYp544O1cVsMKv",
+    appleMusic: "https://music.apple.com/us/album/in-my-mind/6852064405?i=6852064406",
   },
 ] as const;
 
@@ -163,7 +170,7 @@ export function MusicStudio() {
 
       <section className="music-section" aria-labelledby="booth-heading">
         <div className="music-section__head">
-          <p className="kicker">LISTEN · STUDIO PREVIEWS</p>
+          <p className="kicker">LISTEN · PREVIEWS</p>
           <h2 id="booth-heading">In the booth</h2>
         </div>
         <div className="music-deck">
@@ -175,6 +182,14 @@ export function MusicStudio() {
                 <div>
                   <h3>{track.title}</h3>
                   <p>{track.meta}</p>
+                  <p className="music-track__listen">
+                    <a href={track.spotify} target="_blank" rel="noopener noreferrer">
+                      Spotify
+                    </a>
+                    <a href={track.appleMusic} target="_blank" rel="noopener noreferrer">
+                      Apple Music
+                    </a>
+                  </p>
                 </div>
                 <AudioPreviewBar
                   id={track.id}
@@ -221,6 +236,26 @@ export function MusicStudio() {
           <h2 id="channels-heading">Follow SUBGRID</h2>
         </div>
         <div className="music-channels">
+          <a
+            className="music-card music-card--link"
+            href={SPOTIFY_ARTIST}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <p className="kicker">LIVE</p>
+            <h3>Spotify ↗</h3>
+            <p>SUBGRID</p>
+          </a>
+          <a
+            className="music-card music-card--link"
+            href={APPLE_MUSIC_ARTIST}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <p className="kicker">LIVE</p>
+            <h3>Apple Music ↗</h3>
+            <p>SUBGRID</p>
+          </a>
           <a
             className="music-card music-card--link"
             href="https://soundcloud.com/subgridmusic"

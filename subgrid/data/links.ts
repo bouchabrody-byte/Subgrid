@@ -90,6 +90,18 @@ export const LINK_HUB_SECTIONS: LinkHubSection[] = [
             external: false,
           },
           {
+            id: "spotify",
+            href: "https://open.spotify.com/artist/6Ay2LSnsiCwOckZYesLMX9",
+            label: "Spotify",
+            external: true,
+          },
+          {
+            id: "apple-music",
+            href: "https://music.apple.com/us/artist/subgrid/6851980633",
+            label: "Apple Music",
+            external: true,
+          },
+          {
             id: "soundcloud",
             href: "https://soundcloud.com/subgridmusic",
             label: "SoundCloud",
