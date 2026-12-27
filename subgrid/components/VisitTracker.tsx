@@ -2,16 +2,15 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { isTrackedPath } from "@/lib/analytics";
 import { sendTracking } from "@/lib/beacon";
-
-const TRACKED_PATHS = new Set(["/", "/tools", "/packs", "/gear", "/music"]);
 
 export function VisitTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
     if (typeof navigator !== "undefined" && navigator.webdriver === true) return;
-    if (!TRACKED_PATHS.has(pathname)) return;
+    if (!isTrackedPath(pathname)) return;
 
     const visitKey = `subgrid:visit:${pathname}`;
     let shouldSend = true;

@@ -1,5 +1,5 @@
 import { affiliates } from "@/data/affiliates";
-import { PACK_TARGETS, PRO_MEMBERSHIP_TARGET, TRACKED_PATHS } from "@/lib/analytics";
+import { LINK_TARGETS, PACK_TARGETS, PRO_MEMBERSHIP_TARGET, TRACKED_PATHS } from "@/lib/analytics";
 import { sql } from "@/lib/db";
 
 export const runtime = "nodejs";
@@ -14,7 +14,14 @@ function emptyTargets(): Record<string, number> {
   for (const target of Object.values(PACK_TARGETS)) targets[target] = 0;
   targets[PRO_MEMBERSHIP_TARGET] = 0;
   for (const item of affiliates) targets[`affiliate:${item.id}`] = 0;
+  for (const target of Object.values(LINK_TARGETS)) targets[target] = 0;
   return targets;
+}
+
+function clickCategory(row: { category: string | null; target: string | null }): "pack" | "affiliate" | "link" {
+  if (row.category === "link" || row.target?.startsWith("link:")) return "link";
+  if (row.category === "pack" || row.target?.startsWith("pack:") || row.target?.startsWith("pro:")) return "pack";
+  return "affiliate";
 }
 
 export async function GET() {
@@ -41,7 +48,7 @@ export async function GET() {
     }
 
     const byTarget = emptyTargets();
-    const byCategory = { pack: 0, affiliate: 0 };
+    const byCategory = { pack: 0, affiliate: 0, link: 0 };
     let clicksTotal = 0;
     let clicksToday = 0;
     try {
@@ -50,13 +57,14 @@ export async function GET() {
       );
       for (const row of clickRows) {
         const count = Number(row.count) || 0;
-        const category =
-          row.category === "pack" || row.target?.startsWith("pack:") || row.target?.startsWith("pro:")
-            ? "pack"
-            : "affiliate";
+        const category = clickCategory(row);
         const target =
           row.target ||
-          (category === "pack" ? PACK_TARGETS[row.item_id] : `affiliate:${row.item_id}`) ||
+          (category === "pack"
+            ? PACK_TARGETS[row.item_id]
+            : category === "link"
+              ? LINK_TARGETS[row.item_id]
+              : `affiliate:${row.item_id}`) ||
           null;
         clicksTotal += count;
         byCategory[category] += count;

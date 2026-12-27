@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SUPPORT_MAILTO } from "@/data/links";
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -13,6 +14,9 @@ export function SiteFooter() {
         <div className="site-footer__brand">
           <strong>SUBGRID</strong>
           <p>Peak-time tech house tools, sample packs, and studio gear.</p>
+          <p>
+            Need help with a pack or order? <a href={SUPPORT_MAILTO}>Email support</a>
+          </p>
         </div>
         <div className="site-footer__links">
           <nav aria-label="Pages">
@@ -22,6 +26,8 @@ export function SiteFooter() {
             <Link href="/tools">Tools</Link>
             <Link href="/packs">Packs</Link>
             <Link href="/gear">Plugins & Gear</Link>
+            <Link href="/links">Links</Link>
+            <a href={SUPPORT_MAILTO}>Support</a>
           </nav>
           <nav aria-label="Tools">
             <p className="kicker">Tools</p>

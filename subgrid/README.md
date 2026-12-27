@@ -9,6 +9,7 @@ Free Tech House & Ableton Live 12 producer toolkit for club records.
 - Arrangement blueprints with Ableton locator export
 - Club-readiness mixdown checklist
 - Gear wall with click tracking
+- `/links` hub for tools, packs, music, and socials, with visit and click tracking
 - Email waitlist for the rack pack and Pro tier on the Tools page
 
 ## Swap affiliate links

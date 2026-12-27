@@ -11,10 +11,12 @@ const LINKS = [
   { href: "/tools", label: "Tools" },
   { href: "/packs", label: "Packs" },
   { href: "/gear", label: "Gear" },
+  { href: "/links", label: "Links" },
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const navLinks = pathname === "/" ? LINKS.filter((link) => link.href !== "/links") : LINKS;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
@@ -71,7 +73,7 @@ export function SiteHeader() {
           <span>Tech house toolkit</span>
         </Link>
         <nav className="site-nav" aria-label="Primary">
-          {LINKS.map((link) => {
+          {navLinks.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
             return (
               <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined}>
@@ -101,7 +103,7 @@ export function SiteHeader() {
       </div>
       {open ? (
         <div ref={panelRef} className="mobile-nav" id="mobile-nav">
-          {LINKS.map((link) => {
+          {navLinks.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
             return (
               <Link

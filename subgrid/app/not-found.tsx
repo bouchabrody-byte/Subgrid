@@ -22,6 +22,9 @@ export default function NotFound() {
         <Link className="btn-secondary" href="/gear">
           Plugins & Gear
         </Link>
+        <Link className="btn-secondary" href="/links">
+          Links
+        </Link>
       </div>
     </div>
   );
