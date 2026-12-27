@@ -36,7 +36,7 @@ function HubLink({ item }: { item: LinkHubItem }) {
         className={className}
         href={item.href}
         target="_blank"
-        rel="noopener noreferrer"
+        rel={item.id === "distrokid" ? "noopener noreferrer sponsored" : "noopener noreferrer"}
         onClick={() => trackLink(item)}
         onAuxClick={(event) => {
           if (event.button === 1) trackLink(item);

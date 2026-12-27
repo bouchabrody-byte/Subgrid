@@ -12,7 +12,7 @@ export type AffiliateItem = {
   id: string;
   name: string;
   maker: string;
-  category: "synth" | "drums" | "samples" | "mix" | "daw" | "monitors";
+  category: "synth" | "drums" | "samples" | "mix" | "daw" | "monitors" | "distribution";
   blurb: string;
   url: string;
 };
@@ -90,6 +90,14 @@ export const affiliates: AffiliateItem[] = [
     category: "monitors",
     blurb: "An honest nearfield check for kick weight before the track hits a club system.",
     url: "https://usa.yamaha.com/products/proaudio/speakers/hs_series/index.html",
+  },
+  {
+    id: "distrokid",
+    name: "DistroKid",
+    maker: "DistroKid",
+    category: "distribution",
+    blurb: "Upload peak-time club tech house to Spotify, Apple Music, and the rest of the stores. This referral takes 7% off DistroKid.",
+    url: "https://distrokid.com/vip/seven/14484103",
   },
 ];
 

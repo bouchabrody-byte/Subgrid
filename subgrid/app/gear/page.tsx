@@ -12,7 +12,7 @@ export default function GearPage() {
       <PageHeader
         kicker="PLUGINS & GEAR · CURATED RACK"
         title="Plugins & Gear"
-        lead="The synths, drums, mixing plugins, DAW, and monitors we actually trust in a peak-time Tech House session."
+        lead="The synths, drums, mixing plugins, DAW, monitors, and distribution we actually trust in a peak-time Tech House session."
       />
       <GearStore />
     </div>
