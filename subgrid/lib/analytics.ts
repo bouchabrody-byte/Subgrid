@@ -20,7 +20,30 @@ export const LINK_TARGETS: Record<string, string> = Object.fromEntries(
   LINK_HUB_ITEMS.map((item) => [item.id, linkHubTarget(item.id)]),
 );
 
-export type ClickCategory = "pack" | "affiliate" | "link";
+export const MUSIC_CLICKS: Record<string, { target: string; url: string }> = {
+  "madness-spotify": {
+    target: "music:madness-spotify",
+    url: "https://open.spotify.com/track/0tuXnorDJq2v1PLNohtzAy",
+  },
+  "madness-apple": {
+    target: "music:madness-apple",
+    url: "https://music.apple.com/us/album/madness/6852030673?i=6852030674",
+  },
+  "in-my-mind-spotify": {
+    target: "music:in-my-mind-spotify",
+    url: "https://open.spotify.com/track/1u05H16ClYp544O1cVsMKv",
+  },
+  "in-my-mind-apple": {
+    target: "music:in-my-mind-apple",
+    url: "https://music.apple.com/us/album/in-my-mind/6852064405?i=6852064406",
+  },
+};
+
+export const MUSIC_TARGETS: Record<string, string> = Object.fromEntries(
+  Object.entries(MUSIC_CLICKS).map(([id, item]) => [id, item.target]),
+);
+
+export type ClickCategory = "pack" | "affiliate" | "link" | "music";
 
 export function isTrackedPath(value: string): value is TrackedPath {
   return (TRACKED_PATHS as readonly string[]).includes(value);
@@ -41,7 +64,10 @@ export function resolveClick(input: {
 }): { category: ClickCategory; target: string; itemId: string; url: string | null } | null {
   const target = typeof input.target === "string" ? input.target.trim() : "";
   const category =
-    input.category === "pack" || input.category === "affiliate" || input.category === "link"
+    input.category === "pack" ||
+    input.category === "affiliate" ||
+    input.category === "link" ||
+    input.category === "music"
       ? input.category
       : null;
   const itemId = typeof input.itemId === "string" ? input.itemId.trim() : "";
@@ -67,6 +93,14 @@ export function resolveClick(input: {
     if (!item || !mapped) return null;
     if (category && category !== "link") return null;
     return { category: "link", target: mapped, itemId: item.id, url: linkHubTrackUrl(item) };
+  }
+
+  if (category === "music" || target.startsWith("music:")) {
+    const musicId = target.startsWith("music:") ? target.slice("music:".length) : itemId;
+    const item = MUSIC_CLICKS[musicId];
+    if (!item) return null;
+    if (category && category !== "music") return null;
+    return { category: "music", target: item.target, itemId: musicId, url: item.url };
   }
 
   const affiliateId = target.startsWith("affiliate:") ? target.slice("affiliate:".length) : itemId;

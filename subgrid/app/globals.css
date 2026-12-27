@@ -2121,6 +2121,8 @@ tr.is-focus td { background: var(--bg-2); }
 }
 .music-track__listen a:hover,
 .music-track__listen a:focus-visible { text-decoration: underline; }
+.music-card .kicker { margin: 0; }
+.music-card .music-track__listen { margin-top: 4px; }
 .music-pipeline { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .music-channels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 

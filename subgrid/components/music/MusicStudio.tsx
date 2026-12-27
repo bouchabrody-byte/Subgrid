@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AudioPreviewBar } from "@/components/AudioPreviewBar";
 import { PageHeader } from "@/components/PageHeader";
 import { useClub } from "@/components/club/ClubAudioProvider";
+import { sendTracking } from "@/lib/beacon";
 
 const BOOKING_EMAIL = "subgridhq@gmail.com";
 
@@ -30,6 +31,41 @@ const TRACKS = [
     appleMusic: "https://music.apple.com/us/album/in-my-mind/6852064405?i=6852064406",
   },
 ] as const;
+
+const RELEASES = [
+  {
+    id: "madness",
+    title: "MADNESS",
+    meta: "Single · 130 BPM · F Minor · Peak-Time Club Tech House",
+    copy: "Bouncy peak-time club tech house built for late-night rooms.",
+    spotify: {
+      href: "https://open.spotify.com/track/0tuXnorDJq2v1PLNohtzAy",
+      itemId: "madness-spotify",
+    },
+    appleMusic: {
+      href: "https://music.apple.com/us/album/madness/6852030673?i=6852030674",
+      itemId: "madness-apple",
+    },
+  },
+  {
+    id: "in-my-mind",
+    title: "IN MY MIND",
+    meta: "Single · Peak-Time Club Tech House",
+    copy: "Groovy peak-time tech house single made for club floors.",
+    spotify: {
+      href: "https://open.spotify.com/track/1u05H16ClYp544O1cVsMKv",
+      itemId: "in-my-mind-spotify",
+    },
+    appleMusic: {
+      href: "https://music.apple.com/us/album/in-my-mind/6852064405?i=6852064406",
+      itemId: "in-my-mind-apple",
+    },
+  },
+] as const;
+
+function trackMusicClick(itemId: string) {
+  sendTracking("/api/track-click", { target: `music:${itemId}`, category: "music", itemId });
+}
 
 export function MusicStudio() {
   const club = useClub();
@@ -210,24 +246,44 @@ export function MusicStudio() {
 
       <section className="music-section" aria-labelledby="releases-heading">
         <div className="music-section__head">
-          <p className="kicker">UPCOMING</p>
-          <h2 id="releases-heading">On the release grid</h2>
+          <p className="kicker">RELEASES</p>
+          <h2 id="releases-heading">Out now</h2>
         </div>
         <div className="music-pipeline">
-          <article className="music-card music-card--status">
-            <p className="kicker">
-              <i className="status-dot status-dot--live" /> IN PRODUCTION
-            </p>
-            <h3>Debut Single</h3>
-            <p>Peak-time club tech house single. Studio work is underway for the first SUBGRID release.</p>
-          </article>
-          <article className="music-card music-card--status">
-            <p className="kicker">
-              <i className="status-dot status-dot--soon" /> COMING SOON
-            </p>
-            <h3>SUBGRID Club Mix Vol. 01</h3>
-            <p>A club mix built for peak-time floors. The first volume lands after the debut single.</p>
-          </article>
+          {RELEASES.map((release) => (
+            <article className="music-card music-card--status" key={release.id}>
+              <p className="kicker">
+                <i className="status-dot status-dot--live" /> OUT NOW
+              </p>
+              <h3>{release.title}</h3>
+              <p>{release.meta}</p>
+              <p>{release.copy}</p>
+              <p className="music-track__listen">
+                <a
+                  href={release.spotify.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackMusicClick(release.spotify.itemId)}
+                  onAuxClick={(event) => {
+                    if (event.button === 1) trackMusicClick(release.spotify.itemId);
+                  }}
+                >
+                  Spotify
+                </a>
+                <a
+                  href={release.appleMusic.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackMusicClick(release.appleMusic.itemId)}
+                  onAuxClick={(event) => {
+                    if (event.button === 1) trackMusicClick(release.appleMusic.itemId);
+                  }}
+                >
+                  Apple Music
+                </a>
+              </p>
+            </article>
+          ))}
         </div>
       </section>
 
