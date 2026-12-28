@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { GearStore } from "@/components/gear/GearStore";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "SUBGRID Plugins & Gear — Curated Tech House Producer Rack",
-};
+  description:
+    "Curated synths, drums, mixing plugins, Ableton Live 12, monitors, and distribution for peak-time tech house sessions.",
+  path: "/gear",
+});
 
 export default function GearPage() {
   return (
