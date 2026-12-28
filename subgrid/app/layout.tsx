@@ -25,21 +25,26 @@ const plexMono = localFont({
   display: "swap",
 });
 
+const title = "SUBGRID — Tech House BPM, Delay & Ableton Live 12 Toolkit";
+const description =
+  "Free tech house producer toolkit: BPM to ms and Hz, club reverb times, kick and sub frequency map, Ableton Live 12 arrangement locators, and a club-readiness mixdown checklist.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://subgridtools.com"),
-  title: "SUBGRID — Tech House BPM, Delay & Ableton Live 12 Toolkit",
-  description:
-    "Free tech house producer toolkit: BPM to ms and Hz, club reverb times, kick and sub frequency map, Ableton Live 12 arrangement locators, and a club-readiness mixdown checklist.",
+  title,
+  description,
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "SUBGRID",
-    description:
-      "Tech House toolkit for BPM timing, kick and sub tuning, Ableton Live 12 arrangement, and club-ready mixdown.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg" }],
+    title,
+    description,
+    siteName: "SUBGRID",
+    type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "SUBGRID" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SUBGRID",
+    title,
+    description,
     images: ["/og.jpg"],
   },
 };

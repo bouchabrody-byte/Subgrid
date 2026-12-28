@@ -52,7 +52,7 @@ export const packs: PackItem[] = [
     compareAtPriceLabel: "$19",
     bpm: "120–122 BPM",
     contents: "44 24-bit WAVs · 13 MIDIs",
-    blurb: "Organic percussion, log drums, hypnotic deep grooves.",
+    blurb: "Organic percussion, log drums, bouncy groovy club house.",
     previewUrl: "/audio/previews/afro-house-vol1-preview-v3.mp3",
     downloadUrl: null,
     checkoutUrl: "https://subgridtools.gumroad.com/l/enxesi",
