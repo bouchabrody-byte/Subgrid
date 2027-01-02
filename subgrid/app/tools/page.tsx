@@ -1,3 +1,4 @@
+import { TimingGuide } from "@/components/tools/TimingGuide";
 import { ToolsWorkspace } from "@/components/tools/ToolsWorkspace";
 import { pageMetadata } from "@/lib/seo";
 
@@ -9,5 +10,10 @@ export const metadata = pageMetadata({
 });
 
 export default function ToolsPage() {
-  return <ToolsWorkspace />;
+  return (
+    <>
+      <ToolsWorkspace />
+      <TimingGuide />
+    </>
+  );
 }
